@@ -374,12 +374,14 @@ def median_color_fitting(
     target_img: np.ndarray,
     is_cluster: bool = True,
     k: int = 80,
+    min_visible_frac: float = 0.05,
 ):
     """
     Assign each structural shape the per-channel median RGB of target_img over its
-    visible (uncovered) pixels in the current SVG stack. Fully occluded shapes keep
-    their current color. Also returns the k-means clustered target_img (when is_cluster
-    is True) so downstream Visual Refinement is unaffected.
+    visible (uncovered) pixels in the current SVG stack. Shapes with less than
+    min_visible_frac of their area visible keep their current color (avoiding 1px edge halos).
+    Also returns the k-means clustered target_img (when is_cluster is True) so downstream
+    Visual Refinement is unaffected.
     """
     img_height, img_width = target_img.shape[:2]
 
@@ -389,8 +391,10 @@ def median_color_fitting(
             alpha_i = _render_alpha_mask(img_width, img_height, [shapes[i]], device)
             vis_i = alpha_i & (~occluded)
             occluded = occluded | alpha_i
-            vis_np = vis_i.detach().cpu().numpy()
-            if np.any(vis_np):
+            alpha_area = int(torch.sum(alpha_i).item())
+            vis_area = int(torch.sum(vis_i).item())
+            if alpha_area > 0 and vis_area > 0 and (vis_area / float(alpha_area)) >= min_visible_frac:
+                vis_np = vis_i.detach().cpu().numpy()
                 med_rgb = np.median(target_img[vis_np], axis=0).astype(np.float32) / 255.0
                 shape_groups[i].fill_color = torch.FloatTensor(
                     [float(med_rgb[0]), float(med_rgb[1]), float(med_rgb[2]), 1.0]
@@ -1622,6 +1626,21 @@ def _shape_bbox_size(pts_np: np.ndarray) -> float:
     return float(np.hypot(w, h))
 
 
+def _erode_4conn(mask_bool: torch.Tensor) -> torch.Tensor:
+    """1-pixel 4-connected erosion: keep only True pixels whose up/down/left/right neighbors are also True."""
+    if mask_bool.shape[0] < 3 or mask_bool.shape[1] < 3:
+        return mask_bool
+    eroded = torch.zeros_like(mask_bool)
+    eroded[1:-1, 1:-1] = (
+        mask_bool[1:-1, 1:-1]
+        & mask_bool[:-2, 1:-1]
+        & mask_bool[2:, 1:-1]
+        & mask_bool[1:-1, :-2]
+        & mask_bool[1:-1, 2:]
+    )
+    return eroded
+
+
 def merge_struct_shapes(
     device,
     shapes: list,
@@ -1631,7 +1650,7 @@ def merge_struct_shapes(
     distance_scale: float = 0.60,
     color_range_pct: float = 0.10,
     min_overlap_pct: float = 0.05,
-    max_area_change_pct: float = None,
+    max_area_change_pct: float = 0.05,
     max_img_change_pct: float = 0.002,
 ):
     """
@@ -1860,7 +1879,7 @@ def merge_struct_shapes(
                         svg_to_img(img_width, img_height, shapes_cand, groups_cand, device), device
                     )
                     px_diff = torch.max(torch.abs(cand_img - curr_img), dim=0)[0]
-                    changed_area = int(torch.sum(px_diff > (own_shift + 1e-3)).item())
+                    changed_area = int(torch.sum(_erode_4conn(px_diff > (own_shift + 1e-3))).item())
                     img_change_frac = changed_area / total_pixels
                     shape_change_frac = changed_area / float(ref_vis_area)
                     if img_change_frac > max_img_change_pct:
@@ -1939,7 +1958,7 @@ def merge_struct_shapes(
                             svg_to_img(img_width, img_height, shapes_cand, groups_cand, device), device
                         )
                         px_diff = torch.max(torch.abs(cand_img - curr_img), dim=0)[0]
-                        changed_area = int(torch.sum(px_diff > (own_shift + 1e-3)).item())
+                        changed_area = int(torch.sum(_erode_4conn(px_diff > (own_shift + 1e-3))).item())
                         img_change_frac = changed_area / total_pixels
                         shape_change_frac = changed_area / float(ref_vis_area)
                         if img_change_frac > max_img_change_pct:
@@ -1981,6 +2000,23 @@ def merge_struct_shapes(
                 areas = areas[:place_idx] + [acc_area] + acc_mid_areas + areas[j + 1 :]
                 sampled_curves = sampled_curves[:place_idx] + [acc_sampled] + acc_mid_sampled + sampled_curves[j + 1 :]
                 shape_sizes = shape_sizes[:place_idx] + [acc_size] + acc_mid_sizes + shape_sizes[j + 1 :]
+
+                # Recompute merged shape's fill color as visible-area median of target_img
+                # (skipping if < 5% of its area is visible to avoid 1px edge halos)
+                upper_merged = torch.zeros((img_height, img_width), dtype=torch.bool, device=device)
+                for k_up in range(place_idx + 1, len(alphas)):
+                    upper_merged = upper_merged | alphas[k_up]
+                vis_merged = acc_alpha & (~upper_merged)
+                vis_merged_area = int(torch.sum(vis_merged).item())
+                if acc_area > 0 and vis_merged_area > 0 and (vis_merged_area / float(acc_area)) >= 0.05:
+                    vis_merged_np = vis_merged.detach().cpu().numpy()
+                    med_rgb = np.median(target_img[vis_merged_np], axis=0).astype(np.float32) / 255.0
+                    shape_groups[place_idx].fill_color = torch.FloatTensor(
+                        [float(med_rgb[0]), float(med_rgb[1]), float(med_rgb[2]), 1.0]
+                    )
+                    curr_img = rgba_to_rgb(
+                        svg_to_img(img_width, img_height, shapes, shape_groups, device), device
+                    )
 
                 if has_valid_masks:
                     merged_mask_u8 = np.maximum(flat_masks[i], flat_masks[j])
