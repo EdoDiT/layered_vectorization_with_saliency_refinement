@@ -366,6 +366,46 @@ def color_fitting(shape_groups, target_img: np.ndarray, layerd_struct_masks: lis
         shape_group.fill_color=torch.FloatTensor(most_common_color_list[i]+[255])/255
     return shape_groups,target_img
 
+
+def median_color_fitting(
+    device,
+    shapes: list,
+    shape_groups: list,
+    target_img: np.ndarray,
+    is_cluster: bool = True,
+    k: int = 80,
+):
+    """
+    Assign each structural shape the per-channel median RGB of target_img over its
+    visible (uncovered) pixels in the current SVG stack. Fully occluded shapes keep
+    their current color. Also returns the k-means clustered target_img (when is_cluster
+    is True) so downstream Visual Refinement is unaffected.
+    """
+    img_height, img_width = target_img.shape[:2]
+
+    with torch.no_grad():
+        occluded = torch.zeros((img_height, img_width), dtype=torch.bool, device=device)
+        for i in range(len(shapes) - 1, -1, -1):
+            alpha_i = _render_alpha_mask(img_width, img_height, [shapes[i]], device)
+            vis_i = alpha_i & (~occluded)
+            occluded = occluded | alpha_i
+            vis_np = vis_i.detach().cpu().numpy()
+            if np.any(vis_np):
+                med_rgb = np.median(target_img[vis_np], axis=0).astype(np.float32) / 255.0
+                shape_groups[i].fill_color = torch.FloatTensor(
+                    [float(med_rgb[0]), float(med_rgb[1]), float(med_rgb[2]), 1.0]
+                )
+
+    target_img_cluster = target_img
+    if is_cluster:
+        data = np.float32(target_img.reshape((-1, 3)))
+        criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 10, 1.0)
+        _, labels, centers = cv2.kmeans(data, k, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS)
+        centers = np.uint8(centers)
+        target_img_cluster = centers[labels.flatten()].reshape(target_img.shape)
+
+    return shape_groups, target_img_cluster
+
 def select_mask_by_conn_area(
         pred: np.ndarray,
         gt: np.ndarray,

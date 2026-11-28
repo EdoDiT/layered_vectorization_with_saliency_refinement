@@ -257,10 +257,15 @@ def layered_vectorization(args,device=None):
                                                   struct_svgs_save_path,
                                                   args.train,
                                                   args.base_lr)
-    if args.color_fitting_type not in ["dominan","mse"]:
-        raise ValueError(f"args.color_fitting_type can only be 'dominan' or 'mse', but the values passed in are {args.color_fitting_type}")
+    if args.color_fitting_type not in ["dominan","median","mse"]:
+        raise ValueError(f"args.color_fitting_type can only be 'dominan', 'median', or 'mse', but the values passed in are {args.color_fitting_type}")
     if args.color_fitting_type == "dominan":
         shape_groups,target_img_cluster = color_fitting(shape_groups, target_img, layerd_struct_masks, args.is_cluster_target_img, args.kmeas_k)
+        target_img_cluster_ = Image.fromarray(target_img_cluster)
+        target_img_cluster_.save(f"./workdir/{args.file_save_name}/cluster_img.png")
+        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
+    elif args.color_fitting_type == "median":
+        shape_groups,target_img_cluster = median_color_fitting(device, shapes, shape_groups, target_img, args.is_cluster_target_img, args.kmeas_k)
         target_img_cluster_ = Image.fromarray(target_img_cluster)
         target_img_cluster_.save(f"./workdir/{args.file_save_name}/cluster_img.png")
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)

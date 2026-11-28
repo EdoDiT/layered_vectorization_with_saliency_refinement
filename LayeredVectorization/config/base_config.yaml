@@ -4,7 +4,7 @@ is_save_all_simp_img_seq: True
 is_save_masks: True
 multiple: 1
 approxpolydp_epsilon: 5
-color_fitting_type: "mse" # "dominan" or "mse"
+color_fitting_type: "median" # "dominan", "median", or "mse"
 add_visual_path_num_iters: 5
 max_path_num_limit: 256
 
