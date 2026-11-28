@@ -264,6 +264,8 @@ def layered_vectorization(args,device=None):
         target_img_cluster_ = Image.fromarray(target_img_cluster)
         target_img_cluster_.save(f"./workdir/{args.file_save_name}/cluster_img.png")
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
+    else:
+        target_img_cluster = target_img
     if getattr(args, "is_merge_struct", True):
         print("Structural Shape Merging...")
         shapes,shape_groups,layerd_struct_masks = merge_struct_shapes(
@@ -275,7 +277,7 @@ def layered_vectorization(args,device=None):
             distance_scale=getattr(args, "struct_merge_distance_scale", 0.60),
             color_range_pct=getattr(args, "struct_merge_color_range_pct", 0.10),
             min_overlap_pct=getattr(args, "struct_merge_min_overlap_pct", 0.05),
-            max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", None),
+            max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", 0.07),
             max_img_change_pct=getattr(args, "struct_merge_max_img_change_pct", 0.002),
         )
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_merged.svg",img_height,img_width,shapes,shape_groups)
