@@ -1672,6 +1672,7 @@ def merge_struct_shapes(
     distance_scale: float = 0.60,
     color_de_min: float = 8.0,
     color_de_max: float = 12.0,
+    saliency_log_strength: float = 10.0,
     min_overlap_pct: float = 0.05,
     max_area_change_pct: float = 0.05,
     max_img_change_pct: float = 0.002,
@@ -1738,10 +1739,16 @@ def merge_struct_shapes(
             ]
             colors_lab = _rgb01_to_lab(np.stack(colors_np, axis=0))
             if sal_norm is not None:
+                log_denom = float(np.log(1.0 + saliency_log_strength)) if saliency_log_strength > 0 else 1.0
                 shape_sals = []
                 for a in alphas:
                     a_np = a.detach().cpu().numpy()
-                    shape_sals.append(float(sal_norm[a_np].mean()) if np.any(a_np) else 0.0)
+                    raw_sal = float(sal_norm[a_np].mean()) if np.any(a_np) else 0.0
+                    if saliency_log_strength > 0:
+                        log_sal = float(np.log(1.0 + saliency_log_strength * raw_sal) / log_denom)
+                    else:
+                        log_sal = raw_sal
+                    shape_sals.append(log_sal)
             else:
                 shape_sals = [0.5] * len(shapes)
 
