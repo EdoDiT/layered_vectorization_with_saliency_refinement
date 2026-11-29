@@ -271,6 +271,10 @@ def layered_vectorization(args,device=None):
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
     else:
         target_img_cluster = target_img
+    # Compute saliency map once and reuse in both structural merging and visual refinement
+    saliency_map = compute_saliency_map(device,target_img)
+    cv2.imwrite(f"./workdir/{args.file_save_name}/saliency_map.png", saliency_map, [int(cv2.IMWRITE_JPEG_QUALITY), 100])
+
     if getattr(args, "is_merge_struct", True):
         print("Structural Shape Merging...")
         shapes,shape_groups,layerd_struct_masks = merge_struct_shapes(
@@ -279,33 +283,32 @@ def layered_vectorization(args,device=None):
             shape_groups,
             target_img,
             layerd_struct_masks,
+            saliency_map=saliency_map,
             distance_scale=getattr(args, "struct_merge_distance_scale", 0.60),
-            color_range_pct=getattr(args, "struct_merge_color_range_pct", 0.10),
+            color_de_min=getattr(args, "struct_merge_color_de_min", 8.0),
+            color_de_max=getattr(args, "struct_merge_color_de_max", 12.0),
             min_overlap_pct=getattr(args, "struct_merge_min_overlap_pct", 0.05),
             max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", 0.05),
             max_img_change_pct=getattr(args, "struct_merge_max_img_change_pct", 0.002),
         )
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_merged.svg",img_height,img_width,shapes,shape_groups)
-    if getattr(args, "is_simplify_concave", True):
-        print("Concave Simplification...")
-        shapes,shape_groups = simplify_concave_shapes(
+    if getattr(args, "is_simplify_struct", True):
+        print("Structural Simplification...")
+        shapes,shape_groups = simplify_struct_shapes(
             device,
             shapes,
             shape_groups,
             target_img,
-            sse_threshold=getattr(args, "concave_sse_threshold", 1.0),
-            max_changed_pct=getattr(args, "concave_max_changed_pct", 0.0015),
-            straighten_segments=getattr(args, "is_straighten_concave_segments", False),
+            max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.001),
+            max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.05),
         )
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/concave_simplified.svg",img_height,img_width,shapes,shape_groups)
+        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_simplified.svg",img_height,img_width,shapes,shape_groups)
 
     print("Visual Refinement...")
     pseudo_struct_masks = [mask for sublist in layerd_struct_masks for mask in sublist]
     is_opt_list = []
     count = 0
     struct_path_num = len(shapes)
-    saliency_map = compute_saliency_map(device,target_img)
-    cv2.imwrite(f"./workdir/{args.file_save_name}/saliency_map.png", saliency_map, [int(cv2.IMWRITE_JPEG_QUALITY), 100])
     for i in range(args.add_visual_path_num_iters):
         os.makedirs(f"{visual_svgs_save_path}/{i}_add_paths",exist_ok=True)
         if i == args.add_visual_path_num_iters-1:

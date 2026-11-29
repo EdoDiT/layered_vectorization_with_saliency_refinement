@@ -1641,28 +1641,48 @@ def _erode_4conn(mask_bool: torch.Tensor) -> torch.Tensor:
     return eroded
 
 
+def _rgb01_to_lab(rgb_01: np.ndarray) -> np.ndarray:
+    """Convert sRGB array in [0, 1] (shape (..., 3)) to CIELAB (D65)."""
+    arr = np.clip(np.asarray(rgb_01, dtype=np.float64), 0.0, 1.0)
+    lin = np.where(arr > 0.04045, ((arr + 0.055) / 1.055) ** 2.4, arr / 12.92)
+    M = np.array(
+        [
+            [0.4124564, 0.3575761, 0.1804375],
+            [0.2126729, 0.7151522, 0.0721750],
+            [0.0193339, 0.1191920, 0.9503041],
+        ],
+        dtype=np.float64,
+    )
+    xyz = lin @ M.T
+    xyz = xyz / np.array([0.95047, 1.00000, 1.08883], dtype=np.float64)
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16.0 / 116.0)
+    L = 116.0 * f[..., 1] - 16.0
+    a = 500.0 * (f[..., 0] - f[..., 1])
+    b = 200.0 * (f[..., 1] - f[..., 2])
+    return np.stack([L, a, b], axis=-1).astype(np.float32)
+
+
 def merge_struct_shapes(
     device,
     shapes: list,
     shape_groups: list,
     target_img: np.ndarray,
     layerd_struct_masks: list = None,
+    saliency_map: np.ndarray = None,
     distance_scale: float = 0.60,
-    color_range_pct: float = 0.10,
+    color_de_min: float = 8.0,
+    color_de_max: float = 12.0,
     min_overlap_pct: float = 0.05,
     max_area_change_pct: float = 0.05,
     max_img_change_pct: float = 0.002,
 ):
     """
     Merge structural shapes anywhere in the stack that are spatially close (within distance_scale
-    times the larger shape's bounding-box diagonal) or overlapping, and have similar colors.
-    All eligible pairs across the stack are sorted globally by spatial distance (closest /
-    overlapping first); after each accepted merge the scan restarts from scratch.
-    When two shapes overlap by at least min_overlap_pct of the smaller shape's area, they are
-    merged along their exact outer Bezier silhouette union; otherwise (disjoint or barely touching)
-    they are bridged via their outer convex-hull common tangents.
-    Every intermediate shape k in (i, j) that overlaps j has j cut out of it so j remains visible
-    from level i without being covered.
+    times the larger shape's bounding-box diagonal) or overlapping, and have perceptually similar
+    colors in CIELAB space (with a saliency-modulated Delta-E threshold in [color_de_min, color_de_max]:
+    stricter on salient foreground shapes, looser on low-saliency background shapes).
+    All eligible pairs across the stack are sorted globally in two tiers (overlapping unions first,
+    then closest bridges); after each accepted merge the scan restarts from scratch.
     """
     flat_masks = []
     flat_layer_ids = []
@@ -1678,15 +1698,18 @@ def merge_struct_shapes(
 
     img_height, img_width = target_img.shape[:2]
     total_pixels = float(img_height * img_width)
-    target_float = target_img.astype(np.float32) / 255.0
 
-    # Per-channel full dynamic range modulated by image contrast (95th - 5th percentile)
-    full_range = target_float.max(axis=(0, 1)) - target_float.min(axis=(0, 1))
-    p95 = np.percentile(target_float, 95, axis=(0, 1))
-    p5 = np.percentile(target_float, 5, axis=(0, 1))
-    contrast_range = p95 - p5
-    effective_range = np.maximum(full_range * contrast_range, 0.05)
-    channel_thresholds = color_range_pct * effective_range
+    # Normalize saliency map to [0, 1] matching (img_height, img_width)
+    sal_norm = None
+    if saliency_map is not None:
+        sal_arr = np.asarray(saliency_map, dtype=np.float32)
+        if sal_arr.ndim == 3:
+            sal_arr = sal_arr.mean(axis=-1)
+        if sal_arr.shape[:2] != (img_height, img_width):
+            sal_arr = cv2.resize(sal_arr, (img_width, img_height), interpolation=cv2.INTER_LINEAR)
+        if float(sal_arr.max()) > 1.0:
+            sal_arr = sal_arr / 255.0
+        sal_norm = np.clip(sal_arr, 0.0, 1.0)
 
     with torch.no_grad():
         curr_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes, shape_groups, device), device)
@@ -1713,15 +1736,26 @@ def merge_struct_shapes(
                 np.clip(sg.fill_color[:3].detach().cpu().numpy(), 0.0, 1.0).astype(np.float32)
                 for sg in shape_groups
             ]
+            colors_lab = _rgb01_to_lab(np.stack(colors_np, axis=0))
+            if sal_norm is not None:
+                shape_sals = []
+                for a in alphas:
+                    a_np = a.detach().cpu().numpy()
+                    shape_sals.append(float(sal_norm[a_np].mean()) if np.any(a_np) else 0.0)
+            else:
+                shape_sals = [0.5] * len(shapes)
+
             cand_pairs = []
             for i_idx in range(len(shapes)):
                 pts_i = sampled_curves[i_idx]
                 if len(pts_i) == 0:
                     continue
-                c_i = colors_np[i_idx]
+                lab_i = colors_lab[i_idx]
+                sal_i = shape_sals[i_idx]
                 for j_idx in range(i_idx + 1, len(shapes)):
-                    c_j = colors_np[j_idx]
-                    if np.any(np.abs(c_i - c_j) > channel_thresholds):
+                    pair_sal = max(sal_i, shape_sals[j_idx])
+                    max_de = color_de_max - pair_sal * (color_de_max - color_de_min)
+                    if float(np.linalg.norm(lab_i - colors_lab[j_idx])) > max_de:
                         continue
                     pts_j = sampled_curves[j_idx]
                     if len(pts_j) == 0:
@@ -2042,75 +2076,122 @@ def merge_struct_shapes(
     return shapes, shape_groups, layerd_struct_masks
 
 
-def simplify_concave_shapes(
+def _polygon_to_bezier_path(poly_xy: np.ndarray, ref_path: pydiffvg.Path) -> pydiffvg.Path:
+    """Convert an (M, 2) polygon into a closed cubic Bezier Path with 1/3-2/3 handles."""
+    m = len(poly_xy)
+    pts_list = []
+    for idx in range(m):
+        p0 = poly_xy[idx]
+        p1 = poly_xy[(idx + 1) % m]
+        pts_list.append(p0)
+        pts_list.append(p0 + (p1 - p0) / 3.0)
+        pts_list.append(p0 + 2.0 * (p1 - p0) / 3.0)
+    new_pts = torch.tensor(np.array(pts_list), device=ref_path.points.device, dtype=ref_path.points.dtype)
+    new_ctrl = torch.full((m,), 2, dtype=ref_path.num_control_points.dtype, device=ref_path.num_control_points.device)
+    return pydiffvg.Path(
+        num_control_points=new_ctrl,
+        points=new_pts,
+        stroke_width=ref_path.stroke_width.detach().clone(),
+        is_closed=True,
+    )
+
+
+def _build_rect_candidates(mask: np.ndarray, ref_path: pydiffvg.Path) -> List[pydiffvg.Path]:
+    """Build 4-vertex axis-aligned and oriented bounding-box Path candidates for mask."""
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        return []
+    x0, x1 = float(xs.min()), float(xs.max() + 1)
+    y0, y1 = float(ys.min()), float(ys.max() + 1)
+    aabb = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], dtype=np.float32)
+
+    pts_xy = np.column_stack((xs, ys)).astype(np.float32)
+    obb = cv2.boxPoints(cv2.minAreaRect(pts_xy)).astype(np.float32)
+    return [_polygon_to_bezier_path(aabb, ref_path), _polygon_to_bezier_path(obb, ref_path)]
+
+
+def simplify_struct_shapes(
     device,
     shapes: list,
     shape_groups: list,
     target_img: np.ndarray,
-    sse_threshold: float = 1.0,
-    max_changed_pct: float = 0.0015,
-    straighten_segments: bool = False,
+    max_changed_img_pct: float = 0.001,
+    max_changed_shape_pct: float = 0.05,
+    orig_loss_weight: float = 0.5,
 ):
-    """Bottom-to-top pass removing concave angles/curves that do not visibly alter too much of the image or degrade SSE against target_img."""
+    """
+    Bottom-to-top pass simplifying each shape: first tries 4-vertex rectangle replacements
+    that preserve the visible image, otherwise prunes Bezier vertices on the original shape
+    while mildly penalizing loss of the original shape's area.
+    """
     img_height, img_width = target_img.shape[:2]
     total_pixels = float(img_height * img_width)
     target_tensor = (torch.tensor(target_img, device=device, dtype=torch.float32) / 255.0).permute(2, 0, 1)
 
     with torch.no_grad():
         curr_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes, shape_groups, device), device)
-        curr_sse = torch.nn.functional.mse_loss(curr_img, target_tensor, reduction="sum").item()
+        alphas = [_render_alpha_mask(img_width, img_height, [s], device) for s in shapes]
 
-        for i in tqdm(range(len(shapes)), desc="Concave simplification", unit="shape"):
+        for i in tqdm(range(len(shapes)), desc="Structural simplification", unit="shape"):
+            orig_alpha = alphas[i]
+            orig_area = max(int(torch.sum(orig_alpha).item()), 1)
+            if i + 1 < len(shapes):
+                upper_alpha = torch.any(torch.stack(alphas[i + 1 :]), dim=0)
+                visible_i = orig_alpha & (~upper_alpha)
+            else:
+                visible_i = orig_alpha
+            vis_area = max(int(torch.sum(visible_i).item()), 1)
+
             def _accept_best(candidates: List[pydiffvg.Path]) -> bool:
-                nonlocal curr_sse, curr_img
+                nonlocal curr_img
                 best = None
                 for cand_path in candidates:
                     shapes_cand = shapes[:i] + [cand_path] + shapes[i + 1 :]
                     cand_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes_cand, shape_groups, device), device)
-                    changed_pct = torch.sum(torch.max(torch.abs(cand_img - curr_img), dim=0)[0] > 0.05).item() / total_pixels
-                    if changed_pct > max_changed_pct:
+                    changed_pixels = int(torch.sum(torch.max(torch.abs(cand_img - curr_img), dim=0)[0] > 0.05).item())
+                    if (changed_pixels / total_pixels) > max_changed_img_pct:
                         continue
-                    cand_sse = torch.nn.functional.mse_loss(cand_img, target_tensor, reduction="sum").item()
-                    if (cand_sse - curr_sse) > sse_threshold:
+                    if (changed_pixels / float(vis_area)) > max_changed_shape_pct:
                         continue
 
-                    if best is None or cand_sse < best[0]:
-                        best = (cand_sse, cand_path, cand_img)
+                    cand_sse = torch.nn.functional.mse_loss(cand_img, target_tensor, reduction="sum").item()
+                    cand_alpha = _render_alpha_mask(img_width, img_height, [cand_path], device)
+                    missing_orig_frac = float(torch.sum(orig_alpha & (~cand_alpha)).item()) / float(orig_area)
+                    score = cand_sse + orig_loss_weight * missing_orig_frac
+
+                    if best is None or score < best[0]:
+                        best = (score, cand_path, cand_img)
 
                 if best is None:
                     return False
 
-                curr_sse, shapes[i], curr_img = best
+                _, shapes[i], curr_img = best
                 return True
 
+            # 1. Try 4-vertex rectangle replacements (full original shape first, then visible part)
+            if (shapes[i].points.shape[0] // 3) > 4:
+                rect_cands = _build_rect_candidates(orig_alpha.detach().cpu().numpy(), shapes[i])
+                rect_cands += _build_rect_candidates(visible_i.detach().cpu().numpy(), shapes[i])
+                if rect_cands and _accept_best(rect_cands):
+                    continue
+
+            # 2. Otherwise prune Bezier vertices on the original shape as much as possible
             changed = True
             while changed:
                 changed = False
-                pts = shapes[i].points.detach()
-                orient = _get_path_orientation(pts)
-                if orient == 0.0:
+                num_segs = shapes[i].points.shape[0] // 3
+                if num_segs <= 3:
                     break
-
-                num_segs = pts.shape[0] // 3
-                if num_segs > 3:
-                    for k in _find_concave_vertices(pts, orient):
-                        cand_harmonic = _remove_vertex_harmonic(shapes[i], k, harmonic=True)
-                        cand_straight = _remove_vertex_harmonic(shapes[i], k, harmonic=False)
-                        candidates = (
-                            [cand_harmonic]
-                            if torch.allclose(cand_harmonic.points, cand_straight.points, atol=1e-4)
-                            else [cand_harmonic, cand_straight]
-                        )
-                        if _accept_best(candidates):
-                            changed = True
-                            break
-                    if changed:
-                        continue
-
-                if straighten_segments:
-                    for k in _find_concave_segments(pts, orient):
-                        if _accept_best([_straighten_segment(shapes[i], k)]):
-                            changed = True
-                            break
+                for k in range(num_segs):
+                    cand_harmonic = _remove_vertex_harmonic(shapes[i], k, harmonic=True)
+                    cand_straight = _remove_vertex_harmonic(shapes[i], k, harmonic=False)
+                    candidates = (
+                        [cand_harmonic]
+                        if torch.allclose(cand_harmonic.points, cand_straight.points, atol=1e-4)
+                        else [cand_harmonic, cand_straight]
+                    )
+                    if _accept_best(candidates):
+                        changed = True
+                        break
 
     return shapes, shape_groups

@@ -15,16 +15,16 @@ paths_remove_visual_threshold: 7.0
 # Structural shape merging phase (after color fitting, before concave simplification)
 is_merge_struct: True
 struct_merge_distance_scale: 0.60
-struct_merge_color_range_pct: 0.10
+struct_merge_color_de_min: 8.0
+struct_merge_color_de_max: 12.0
 struct_merge_min_overlap_pct: 0.05
 struct_merge_max_area_change_pct: 0.05 # null or <= 0 disables relative shape cap
 struct_merge_max_img_change_pct: 0.002
 
-# Concave simplification phase (after structural shape merging)
-is_simplify_concave: True
-concave_sse_threshold: 1.0
-concave_max_changed_pct: 0.0015
-is_straighten_concave_segments: False
+# Structural shape simplification phase (after structural shape merging)
+is_simplify_struct: True
+struct_simplify_max_changed_img_pct: 0.001
+struct_simplify_max_changed_shape_pct: 0.05
 
 # Perform kmeans clustering on target images to reduce color categories
 is_cluster_target_img: True
