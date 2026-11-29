@@ -410,134 +410,192 @@ def median_color_fitting(
 
     return shape_groups, target_img_cluster
 
+_LAB_DIRECTION_VECTORS = np.array(
+    [
+        # 6 principal Lab axes (±L, ±a, ±b) so neutral lightness shifts don't split across a/b=0
+        [1.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0],
+        [0.0, -1.0, 0.0],
+        [0.0, 0.0, 1.0],
+        [0.0, 0.0, -1.0],
+        # 8 diagonal octant directions
+        [1.0, 1.0, 1.0],
+        [1.0, 1.0, -1.0],
+        [1.0, -1.0, 1.0],
+        [1.0, -1.0, -1.0],
+        [-1.0, 1.0, 1.0],
+        [-1.0, 1.0, -1.0],
+        [-1.0, -1.0, 1.0],
+        [-1.0, -1.0, -1.0],
+    ],
+    dtype=np.float32,
+)
+_LAB_DIRECTION_VECTORS /= np.linalg.norm(_LAB_DIRECTION_VECTORS, axis=1, keepdims=True)
+
+
 def select_mask_by_conn_area(
         pred: np.ndarray,
         gt: np.ndarray,
         saliency_map: np.ndarray,
         N: int = -1,
-        area_weight: float = 2.0,
+        min_de: float = 12.0,
+        de_thresholds: tuple = (12.0, 20.0, 30.0, 45.0, 65.0, 90.0),
+        base_color_quantile: float = 0.25,
+        score_exponent: float = 2.0,
         saliency_log_strength: float = 10.0,
-        min_area: int = 4
+        saliency_base_weight: float = 0.25,
+        nms_overlap_threshold: float = 0.5,
+        min_area: int = 4,
+        return_colors: bool = False,
     ):
     """
-    Select masks using a unified leaderboard strategy.
-    Ranking is based on a composite score of Focal Intensity (saliency * magnitude)
-    and Spatial Presence (weighted area).
+    Select visual refinement masks using CIELAB directional cumulative thresholding
+    and saliency-weighted error-reduction scoring with conservative (outer-rim) fill colors.
 
     Args:
-        pred: Predicted image
-        gt: Ground truth image
-        saliency_map: Saliency map with values in [0, 1]
-        N: Maximum number of masks to return (-1 for all)
-        area_weight: Coefficient to boost importance of large areas.
-                     Higher values (e.g., 2.0-5.0) allow large background blobs 
-                     to outrank small, mediocre focal details.
-        min_area: Hard filter for minimum pixel size to ignore pure noise.
+        pred: Predicted RGB image in [0, 1], shape (3, H, W) or (H, W, 3).
+        gt: Ground truth RGB image in [0, 1], shape (3, H, W) or (H, W, 3).
+        saliency_map: Saliency map (H, W) in [0, 255] or [0, 1], or None.
+        N: Maximum number of masks to return (-1 for all).
+        min_de: Minimum CIELAB ΔE to consider a pixel as having meaningful error.
+        de_thresholds: Cumulative ΔE thresholds (>=) used to propose nested candidate regions.
+        base_color_quantile: Quantile of ΔE within a region used to pick its conservative
+                             outer/base color (closest to current prediction, avoiding overshoot).
+        score_exponent: Exponent p in (ΔE_before^p - ΔE_after^p); 2.0 = MSE reduction,
+                        lower values (e.g. 1.5) favor wider mid-tone bases more strongly.
+        saliency_log_strength: Log smoothing strength for saliency weights.
+        saliency_base_weight: Minimum weight for zero-saliency pixels (in [0, 1]).
+        nms_overlap_threshold: Skip lower-scoring candidates whose overlap with already-picked
+                               candidates in the same round exceeds this fraction.
+        min_area: Minimum connected-component pixel area.
+        return_colors: If True, returns (masks, colors_rgb_255) instead of just masks.
     """
-    # 1. Compute Difference Map (unchanged logic for consistency)
-    map_diff = ((pred - gt)**2).sum(0)
-    
-    quantile_interval = 139
-    nodiff_thres = 0.025
-    map_diff[map_diff < nodiff_thres] = 0
-
-    q_vals = np.linspace(0., 1., quantile_interval)
-    quantized_interval = np.quantile(map_diff, q_vals)
-    quantized_interval = np.unique(quantized_interval)
-    quantized_interval = sorted(quantized_interval[1:-1])
-    
-    # map_bins contains values 0..255 indicating error magnitude
-    map_bins = np.digitize(map_diff, quantized_interval, right=False)
-    map_bins = np.clip(map_bins, 0, 255).astype(np.uint8)
-
-    # 2. Extract Connected Components
-    # We flatten the process to collect all candidates into one list immediately
-    candidates = []
-    image_total_area = map_bins.shape[0] * map_bins.shape[1]
-    
-    # Iterate over non-zero bin levels
-    unique_levels = np.unique(map_bins)
-    if unique_levels[0] == 0:
-        unique_levels = unique_levels[1:]
-
-    for level in unique_levels:
-        # Create binary mask for this level
-        level_mask = (map_bins == level).astype(np.uint8)
-        
-        # Connected components
-        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(level_mask, connectivity=4)
-        
-        # Iterate components (skip label 0 which is background of the mask)
-        for i in range(1, num_labels):
-            area = stats[i, cv2.CC_STAT_AREA]
-            
-            if area < min_area:
-                continue
-
-            # Extract mask for this specific component
-            comp_mask = (labels == i)
-            
-            # --- SCORING METRICS ---
-            
-            # 1. Focal Intensity: Saliency * Magnitude
-            # (Magnitude is normalized 0-1 from the bin level)
-            norm_magnitude = level / 255.0
-            
-            # Mean saliency under the mask
-            # Optimization: Use mask slicing/indexing rather than full image multiplication if possible
-            # but boolean indexing is fast enough here.
-            # 1. Saliency with Log Smoothing
-            raw_saliency = np.mean(saliency_map[comp_mask])
-            norm_saliency = raw_saliency / 255.0
-            
-            if saliency_log_strength > 0:
-                # Log normalization formula: ln(1 + a*x) / ln(1 + a)
-                # This maps 0->0 and 1->1, but boosts the middle.
-                log_saliency = np.log(1 + saliency_log_strength * norm_saliency) / \
-                               np.log(1 + saliency_log_strength)
-            else:
-                log_saliency = norm_saliency
-            
-            focal_score = log_saliency * norm_magnitude
-            
-            # 2. Area Term (Geometric Fix)
-            # We use SQRT to make Area linearly comparable to Intensity
-            # Example: 1% area (0.01) -> sqrt -> 0.1 (Now it matches magnitude scale)
-            norm_area_linear = area / image_total_area
-            norm_area = np.sqrt(norm_area_linear)
-            
-            # --- FINAL SCORE ---
-            # Score = (Intensity) + (Weighted Area)
-            # or 'area_weight' to make background pop more.
-            final_score = focal_score + (norm_area * area_weight)
-            
-            candidates.append({
-                'mask': comp_mask,  # Store boolean mask directly
-                'score': final_score,
-                'metrics': {
-                    'saliency': log_saliency,
-                    'magnitude': norm_magnitude,
-                    'area': norm_area
-                }
-            })
-
-    # 3. Leaderboard Sorting
-    # Sort descending by score
-    candidates.sort(key=lambda x: x['score'], reverse=True)
-
-    # 4. Selection
-    if N > 0:
-        selected_candidates = candidates[:N]
+    # 1. Convert pred and gt to (H, W, 3) float32 sRGB in [0, 1], then to CIELAB
+    if pred.ndim == 3 and pred.shape[0] == 3 and pred.shape[2] != 3:
+        pred_rgb = np.transpose(pred, (1, 2, 0)).astype(np.float32)
     else:
-        selected_candidates = candidates
-    
-    # 5. Convert to Output Format (uint8 0-255 masks)
+        pred_rgb = pred.astype(np.float32)
+    if gt.ndim == 3 and gt.shape[0] == 3 and gt.shape[2] != 3:
+        gt_rgb = np.transpose(gt, (1, 2, 0)).astype(np.float32)
+    else:
+        gt_rgb = gt.astype(np.float32)
+
+    H, W = pred_rgb.shape[:2]
+    pred_lab = _rgb01_to_lab(pred_rgb)
+    gt_lab = _rgb01_to_lab(gt_rgb)
+    delta_lab = gt_lab - pred_lab
+    de_map = np.linalg.norm(delta_lab, axis=-1)
+
+    valid_mask = de_map >= float(min_de)
+    if not np.any(valid_mask):
+        return ([], []) if return_colors else []
+
+    # 2. Compute per-pixel saliency weight map in [saliency_base_weight, 1.0]
+    if saliency_map is None:
+        w_map = np.ones((H, W), dtype=np.float32)
+    else:
+        sal = saliency_map.astype(np.float32)
+        if sal.max() > 1.0:
+            sal = sal / 255.0
+        sal = np.clip(sal, 0.0, 1.0)
+        if saliency_log_strength > 0:
+            log_sal = np.log(1.0 + saliency_log_strength * sal) / np.log(1.0 + saliency_log_strength)
+        else:
+            log_sal = sal
+        base_w = float(np.clip(saliency_base_weight, 0.0, 1.0))
+        w_map = base_w + (1.0 - base_w) * log_sal
+
+    # 3. Assign each valid pixel to its nearest Lab error direction (14 directions)
+    # Using dot product with unit directions groups coherent color shifts without splitting along a/b=0.
+    dir_bin = np.full((H, W), -1, dtype=np.int8)
+    valid_deltas = delta_lab[valid_mask]
+    dir_bin[valid_mask] = np.argmax(valid_deltas @ _LAB_DIRECTION_VECTORS.T, axis=-1).astype(np.int8)
+
+    # 4. Build cumulative threshold ladder (>=) and extract connected components
+    max_de = float(de_map[valid_mask].max())
+    thresholds = sorted(set(float(t) for t in de_thresholds if float(t) >= float(min_de) and float(t) <= max_de))
+    if not thresholds:
+        thresholds = [float(min_de)]
+
+    candidates = []
+    q = float(np.clip(base_color_quantile, 0.0, 1.0))
+    p = float(score_exponent)
+
+    present_dirs = np.unique(dir_bin[valid_mask])
+    for d in present_dirs:
+        d_mask = (dir_bin == d)
+        d_max_de = float(de_map[d_mask].max())
+        for thresh in thresholds:
+            if thresh > d_max_de:
+                break
+            level_mask = (d_mask & (de_map >= thresh)).astype(np.uint8)
+            num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(level_mask, connectivity=4)
+
+            for i in range(1, num_labels):
+                area = int(stats[i, cv2.CC_STAT_AREA])
+                if area < min_area:
+                    continue
+
+                x = int(stats[i, cv2.CC_STAT_LEFT])
+                y = int(stats[i, cv2.CC_STAT_TOP])
+                bw = int(stats[i, cv2.CC_STAT_WIDTH])
+                bh = int(stats[i, cv2.CC_STAT_HEIGHT])
+
+                sub_mask = (labels[y:y + bh, x:x + bw] == i)
+                sub_de = de_map[y:y + bh, x:x + bw][sub_mask]
+                sub_gt_lab = gt_lab[y:y + bh, x:x + bw][sub_mask]
+                sub_gt_rgb = gt_rgb[y:y + bh, x:x + bw][sub_mask]
+                sub_w = w_map[y:y + bh, x:x + bw][sub_mask]
+
+                # Conservative outer/base color: weighted mean of the lowest-ΔE pixels in this region
+                de_q = float(np.quantile(sub_de, q))
+                rim_sel = sub_de <= de_q
+                rim_w = sub_w[rim_sel]
+                rim_w_sum = float(np.sum(rim_w))
+                if rim_w_sum <= 1e-8:
+                    continue
+                c_base_lab = (rim_w[:, None] * sub_gt_lab[rim_sel]).sum(axis=0) / rim_w_sum
+                c_base_rgb = (rim_w[:, None] * sub_gt_rgb[rim_sel]).sum(axis=0) / rim_w_sum
+
+                # Saliency-weighted ΔE^p reduction achieved by painting this region with c_base
+                de_after = np.linalg.norm(sub_gt_lab - c_base_lab, axis=-1)
+                gain = (sub_de ** p) - (de_after ** p)
+                final_score = float(np.sum(sub_w * gain))
+                if final_score <= 0.0:
+                    continue
+
+                candidates.append({
+                    'bbox': (x, y, bw, bh),
+                    'sub_mask': sub_mask,
+                    'area': area,
+                    'score': final_score,
+                    'color_rgb': np.clip(c_base_rgb * 255.0, 0.0, 255.0),
+                })
+
+    # 5. Leaderboard sorting + greedy NMS to avoid picking nested duplicates in the same round
+    candidates.sort(key=lambda c: c['score'], reverse=True)
+
+    claimed = np.zeros((H, W), dtype=bool)
     final_masks = []
-    for c in selected_candidates:
-        # Convert boolean mask to uint8 255
-        m = c['mask'].astype(np.uint8) * 255
-        final_masks.append(m)
-        
+    final_colors = []
+    for c in candidates:
+        if N > 0 and len(final_masks) >= N:
+            break
+        x, y, bw, bh = c['bbox']
+        sub_mask = c['sub_mask']
+        overlap_px = int(np.count_nonzero(claimed[y:y + bh, x:x + bw] & sub_mask))
+        if (overlap_px / c['area']) > nms_overlap_threshold:
+            continue
+
+        claimed[y:y + bh, x:x + bw] |= sub_mask
+        full_mask = np.zeros((H, W), dtype=np.uint8)
+        full_mask[y:y + bh, x:x + bw][sub_mask] = 255
+        final_masks.append(full_mask)
+        final_colors.append(c['color_rgb'])
+
+    if return_colors:
+        return final_masks, final_colors
     return final_masks
 
 def insert_in_struct_layer(mask: Union[np.ndarray,torch.Tensor],struct_masks: List[np.ndarray]):
@@ -563,31 +621,45 @@ def add_visual_paths(shapes,shape_groups,device,
                      is_opt_list: List[int] = [],
                      epsilon: int=5, 
                      N: int = 50,
-                     saliency_map: np.ndarray = None):
+                     saliency_map: np.ndarray = None,
+                     min_de: float = 12.0,
+                     de_thresholds: tuple = (12.0, 20.0, 30.0, 45.0, 65.0, 90.0),
+                     base_color_quantile: float = 0.25,
+                     score_exponent: float = 2.0,
+                     saliency_log_strength: float = 10.0,
+                     saliency_base_weight: float = 0.25,
+                     nms_overlap_threshold: float = 0.5):
     if len(is_opt_list)==0:
         is_opt_list = [0 for i in range(len(shapes))]
 
     img_height, img_width = target_img.shape[:2]
-    raster_img = svg_to_img(img_height,img_width,shapes,shape_groups,device)
+    raster_img = svg_to_img(img_width,img_height,shapes,shape_groups,device)
     raster_img = rgba_to_rgb(raster_img,device=device)
     raster_img = raster_img.detach().cpu().numpy()
-    target_img1 = np.transpose((target_img/255).astype(np.float16), (2, 0, 1))
+    target_img1 = np.transpose((target_img/255.0).astype(np.float32), (2, 0, 1))
 
-    masks = select_mask_by_conn_area(
-        pred=raster_img, 
-        gt=target_img1, 
-        saliency_map=saliency_map, 
-        N=N
+    masks, colors = select_mask_by_conn_area(
+        pred=raster_img,
+        gt=target_img1,
+        saliency_map=saliency_map,
+        N=N,
+        min_de=min_de,
+        de_thresholds=de_thresholds,
+        base_color_quantile=base_color_quantile,
+        score_exponent=score_exponent,
+        saliency_log_strength=saliency_log_strength,
+        saliency_base_weight=saliency_base_weight,
+        nms_overlap_threshold=nms_overlap_threshold,
+        return_colors=True,
     )
 
     if len(masks) == 0:
         return shapes,shape_groups,pseudo_struct_masks,is_opt_list,-1
 
-    for mask in masks:
-        color = get_mean_color(target_img,mask)
+    for mask, color in zip(masks, colors):
         path_group = pydiffvg.ShapeGroup(
                                 shape_ids=torch.LongTensor([0]),
-                                fill_color=torch.FloatTensor(list(color)+[255])/255,
+                                fill_color=torch.FloatTensor(list(color)+[255.0])/255.0,
                                 stroke_color=torch.FloatTensor([0,0,0,1])
                             )
 

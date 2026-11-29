@@ -42,6 +42,8 @@ def init_optimizer(shapes,shape_groups,
             if is_train_stroke:
                 path.stroke_width.requires_grad = True
                 stroke_width_vars.append(path.stroke_width)
+        else:
+            path.points.requires_grad = False
     if is_train_color:       
         for i, group in enumerate(shape_groups):
             if is_opt_list[i]==1:
@@ -50,6 +52,11 @@ def init_optimizer(shapes,shape_groups,
                 if is_train_stroke:
                     group.stroke_color.requires_grad = True
                     stroke_color_vars.append(group.stroke_color)
+            else:
+                group.fill_color.requires_grad = False
+    else:
+        for group in shape_groups:
+            group.fill_color.requires_grad = False
     
     params = {}
     params['point'] = points_vars
@@ -315,14 +322,25 @@ def layered_vectorization(args,device=None):
             remaining_path_num = args.max_path_num_limit-len(shapes)
         else:
             remaining_path_num = int((args.max_path_num_limit-len(shapes))*0.4)
-        shapes,shape_groups,pseudo_struct_masks,is_opt_list,struct_path_num = add_visual_paths(shapes,shape_groups,device,
-                                                                                                struct_path_num,
-                                                                                                target_img_cluster,
-                                                                                                pseudo_struct_masks,
-                                                                                                is_opt_list,
-                                                                                                epsilon=args.approxpolydp_epsilon,
-                                                                                                N=remaining_path_num,
-                                                                                                saliency_map=saliency_map)
+        shapes,shape_groups,pseudo_struct_masks,is_opt_list,struct_path_num = add_visual_paths(
+            shapes,
+            shape_groups,
+            device,
+            struct_path_num,
+            target_img_cluster,
+            pseudo_struct_masks,
+            is_opt_list,
+            epsilon=args.approxpolydp_epsilon,
+            N=remaining_path_num,
+            saliency_map=saliency_map,
+            min_de=getattr(args, "visual_min_de", 12.0),
+            de_thresholds=tuple(getattr(args, "visual_de_thresholds", [12.0, 20.0, 30.0, 45.0, 65.0, 90.0])),
+            base_color_quantile=getattr(args, "visual_base_color_quantile", 0.25),
+            score_exponent=getattr(args, "visual_score_exponent", 2.0),
+            saliency_log_strength=getattr(args, "visual_saliency_log_strength", 10.0),
+            saliency_base_weight=getattr(args, "visual_saliency_base_weight", 0.25),
+            nms_overlap_threshold=getattr(args, "visual_nms_overlap_threshold", 0.5),
+        )
         if struct_path_num == -1:
             print("There are no new paths to add.")
             break

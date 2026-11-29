@@ -12,6 +12,15 @@ paths_merge_color_threshold: 0.1
 paths_merge_distance_threshold: 3
 paths_remove_visual_threshold: 7.0
 
+# Visual refinement candidate selection (CIELAB directional residual layering)
+visual_min_de: 12.0
+visual_de_thresholds: [12.0, 20.0, 30.0, 45.0, 65.0, 90.0]
+visual_base_color_quantile: 0.25
+visual_score_exponent: 2.0
+visual_saliency_log_strength: 10.0
+visual_saliency_base_weight: 0.25
+visual_nms_overlap_threshold: 0.5
+
 # Structural shape merging phase (after color fitting, before concave simplification)
 is_merge_struct: True
 struct_merge_distance_scale: 0.60
@@ -43,7 +52,7 @@ sam:
 
 train:
   is_train_stroke: False
-  is_train_visual_color: True
+  is_train_visual_color: False
   is_train_struct_color: True
   struct_opt_num_iters: 50
   visual_opt_num_iters: 100
