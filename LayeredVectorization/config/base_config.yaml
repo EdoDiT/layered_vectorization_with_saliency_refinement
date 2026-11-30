@@ -22,6 +22,11 @@ visual_saliency_log_strength: 2.0
 visual_saliency_base_weight: 0.05
 visual_nms_overlap_threshold: 0.5
 
+# Post-final visual layer grouping (stack & <g>-group visual shapes above their parent structural layer)
+is_group_visual_shapes: True
+visual_group_min_overlap_ratio: 0.10
+visual_group_max_img_change_pct: 0.001
+
 # Structural shape merging phase (after color fitting, before concave simplification)
 is_merge_struct: True
 struct_merge_distance_scale: 0.60

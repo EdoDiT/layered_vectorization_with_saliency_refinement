@@ -410,7 +410,28 @@ def layered_vectorization(args,device=None):
                                                     count,
                                                     struct_path_num,
                                                     is_path_merging_phase=True)
-    pydiffvg.save_svg(f"./workdir/{args.file_save_name}/final.svg",img_height,img_width,shapes,shape_groups)
+    pydiffvg.save_svg(f"./workdir/{args.file_save_name}/final.svg",img_width,img_height,shapes,shape_groups)
+
+    if getattr(args, "is_group_visual_shapes", True):
+        print("Post-Final Visual Layer Grouping...")
+        grouped_shapes, grouped_shape_groups, groups_spec = group_visual_shapes_by_struct(
+            device,
+            shapes,
+            shape_groups,
+            struct_path_num,
+            img_width,
+            img_height,
+            min_overlap_ratio=getattr(args, "visual_group_min_overlap_ratio", 0.10),
+            max_img_change_pct=getattr(args, "visual_group_max_img_change_pct", 0.001),
+        )
+        save_grouped_svg(
+            f"./workdir/{args.file_save_name}/final_grouped.svg",
+            img_width,
+            img_height,
+            grouped_shapes,
+            grouped_shape_groups,
+            groups_spec,
+        )
 
 def load_config(file_path,args):
     with open(file_path, 'r') as file:
