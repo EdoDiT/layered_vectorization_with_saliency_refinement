@@ -444,7 +444,7 @@ def select_mask_by_conn_area(
         base_color_quantile: float = 0.25,
         score_exponent: float = 2.0,
         area_exponent: float = 0.7,
-        saliency_log_strength: float = 10.0,
+        saliency_log_strength: float = 2.0,
         saliency_base_weight: float = 0.05,
         nms_overlap_threshold: float = 0.5,
         min_area: int = 4,
@@ -452,25 +452,12 @@ def select_mask_by_conn_area(
     ):
     """
     Select visual refinement masks using CIELAB directional cumulative thresholding
-    and saliency-weighted error-reduction scoring with conservative (outer-rim) fill colors.
+    and sequential residual painting (semi-rendering) in Lab space.
 
-    Args:
-        pred: Predicted RGB image in [0, 1], shape (3, H, W) or (H, W, 3).
-        gt: Ground truth RGB image in [0, 1], shape (3, H, W) or (H, W, 3).
-        saliency_map: Saliency map (H, W) in [0, 255] or [0, 1], or None.
-        N: Maximum number of masks to return (-1 for all).
-        min_de: Minimum CIELAB ΔE to consider a pixel as having meaningful error.
-        de_thresholds: Cumulative ΔE thresholds (>=) used to propose nested candidate regions.
-        base_color_quantile: Quantile of ΔE within a region used to pick its conservative
-                             outer/base color (closest to current prediction, avoiding overshoot).
-        score_exponent: Exponent p in (ΔE_before^p - ΔE_after^p); 2.0 = MSE reduction,
-                        lower values (e.g. 1.5) favor wider mid-tone bases more strongly.
-        saliency_log_strength: Log smoothing strength for saliency weights.
-        saliency_base_weight: Minimum weight for zero-saliency pixels (in [0, 1]).
-        nms_overlap_threshold: Skip lower-scoring candidates whose overlap with already-picked
-                               candidates in the same round exceeds this fraction.
-        min_area: Minimum connected-component pixel area.
-        return_colors: If True, returns (masks, colors_rgb_255) instead of just masks.
+    Each picked shape is immediately painted onto pred_lab in NumPy and candidates
+    inside its bounding box are re-extracted, allowing multiple overlapping layers
+    (e.g. eye socket -> eye -> pupil) to stack in exact back-to-front order within
+    a single refinement round.
     """
     # 1. Convert pred and gt to (H, W, 3) float32 sRGB in [0, 1], then to CIELAB
     if pred.ndim == 3 and pred.shape[0] == 3 and pred.shape[2] != 3:
@@ -485,12 +472,6 @@ def select_mask_by_conn_area(
     H, W = pred_rgb.shape[:2]
     pred_lab = _rgb01_to_lab(pred_rgb)
     gt_lab = _rgb01_to_lab(gt_rgb)
-    delta_lab = gt_lab - pred_lab
-    de_map = np.linalg.norm(delta_lab, axis=-1)
-
-    valid_mask = de_map >= float(min_de)
-    if not np.any(valid_mask):
-        return ([], []) if return_colors else []
 
     # 2. Compute per-pixel saliency weight map in [saliency_base_weight, 1.0]
     if saliency_map is None:
@@ -507,95 +488,150 @@ def select_mask_by_conn_area(
         base_w = float(np.clip(saliency_base_weight, 0.0, 1.0))
         w_map = base_w + (1.0 - base_w) * log_sal
 
-    # 3. Assign each valid pixel to its nearest Lab error direction (14 directions)
-    # Using dot product with unit directions groups coherent color shifts without splitting along a/b=0.
-    dir_bin = np.full((H, W), -1, dtype=np.int8)
-    valid_deltas = delta_lab[valid_mask]
-    dir_bin[valid_mask] = np.argmax(valid_deltas @ _LAB_DIRECTION_VECTORS.T, axis=-1).astype(np.int8)
-
-    # 4. Build cumulative threshold ladder (>=) and extract connected components
-    max_de = float(de_map[valid_mask].max())
-    thresholds = sorted(set(float(t) for t in de_thresholds if float(t) >= float(min_de) and float(t) <= max_de))
-    if not thresholds:
-        thresholds = [float(min_de)]
-
-    candidates = []
+    min_de_f = float(min_de)
     q = float(np.clip(base_color_quantile, 0.0, 1.0))
     p = float(score_exponent)
     area_exp = float(area_exponent)
+    base_thresholds = sorted(set(float(t) for t in de_thresholds if float(t) >= min_de_f))
+    if not base_thresholds:
+        base_thresholds = [min_de_f]
 
-    present_dirs = np.unique(dir_bin[valid_mask])
-    for d in present_dirs:
-        d_mask = (dir_bin == d)
-        d_max_de = float(de_map[d_mask].max())
-        for thresh in thresholds:
-            if thresh > d_max_de:
-                break
-            level_mask = (d_mask & (de_map >= thresh)).astype(np.uint8)
-            num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(level_mask, connectivity=4)
+    def _score_candidate(gx: int, gy: int, bw: int, bh: int, sub_mask: np.ndarray):
+        area = int(np.count_nonzero(sub_mask))
+        if area < min_area:
+            return None
+        sub_pred_lab = pred_lab[gy:gy + bh, gx:gx + bw][sub_mask]
+        sub_gt_lab = gt_lab[gy:gy + bh, gx:gx + bw][sub_mask]
+        sub_gt_rgb = gt_rgb[gy:gy + bh, gx:gx + bw][sub_mask]
+        sub_w = w_map[gy:gy + bh, gx:gx + bw][sub_mask]
 
-            for i in range(1, num_labels):
-                area = int(stats[i, cv2.CC_STAT_AREA])
-                if area < min_area:
-                    continue
+        sub_de = np.linalg.norm(sub_gt_lab - sub_pred_lab, axis=-1)
+        de_q = float(np.quantile(sub_de, q))
+        rim_sel = sub_de <= de_q
+        rim_w = sub_w[rim_sel]
+        rim_w_sum = float(np.sum(rim_w))
+        if rim_w_sum <= 1e-8:
+            return None
 
-                x = int(stats[i, cv2.CC_STAT_LEFT])
-                y = int(stats[i, cv2.CC_STAT_TOP])
-                bw = int(stats[i, cv2.CC_STAT_WIDTH])
-                bh = int(stats[i, cv2.CC_STAT_HEIGHT])
+        c_base_lab = (rim_w[:, None] * sub_gt_lab[rim_sel]).sum(axis=0) / rim_w_sum
+        c_base_rgb = (rim_w[:, None] * sub_gt_rgb[rim_sel]).sum(axis=0) / rim_w_sum
 
-                sub_mask = (labels[y:y + bh, x:x + bw] == i)
-                sub_de = de_map[y:y + bh, x:x + bw][sub_mask]
-                sub_gt_lab = gt_lab[y:y + bh, x:x + bw][sub_mask]
-                sub_gt_rgb = gt_rgb[y:y + bh, x:x + bw][sub_mask]
-                sub_w = w_map[y:y + bh, x:x + bw][sub_mask]
+        de_after = np.linalg.norm(sub_gt_lab - c_base_lab, axis=-1)
+        gain = (sub_de ** p) - (de_after ** p)
+        raw_score = float(np.sum(sub_w * gain))
+        if raw_score <= 0.0:
+            return None
 
-                # Conservative outer/base color: weighted mean of the lowest-ΔE pixels in this region
-                de_q = float(np.quantile(sub_de, q))
-                rim_sel = sub_de <= de_q
-                rim_w = sub_w[rim_sel]
-                rim_w_sum = float(np.sum(rim_w))
-                if rim_w_sum <= 1e-8:
-                    continue
-                c_base_lab = (rim_w[:, None] * sub_gt_lab[rim_sel]).sum(axis=0) / rim_w_sum
-                c_base_rgb = (rim_w[:, None] * sub_gt_rgb[rim_sel]).sum(axis=0) / rim_w_sum
+        final_score = raw_score * (area ** (area_exp - 1.0))
+        return {
+            'bbox': (gx, gy, bw, bh),
+            'sub_mask': sub_mask,
+            'area': area,
+            'score': final_score,
+            'color_lab': c_base_lab.astype(np.float32),
+            'color_rgb': np.clip(c_base_rgb * 255.0, 0.0, 255.0),
+        }
 
-                # Saliency-weighted ΔE^p reduction with sub-linear area scaling (area^area_exponent)
-                de_after = np.linalg.norm(sub_gt_lab - c_base_lab, axis=-1)
-                gain = (sub_de ** p) - (de_after ** p)
-                raw_score = float(np.sum(sub_w * gain))
-                if raw_score <= 0.0:
-                    continue
-                final_score = raw_score * (area ** (area_exp - 1.0))
+    def _extract_candidates_in_box(x0: int, y0: int, x1: int, y1: int):
+        roi_delta = gt_lab[y0:y1, x0:x1] - pred_lab[y0:y1, x0:x1]
+        roi_de = np.linalg.norm(roi_delta, axis=-1)
+        roi_valid = roi_de >= min_de_f
+        if not np.any(roi_valid):
+            return []
 
-                candidates.append({
-                    'bbox': (x, y, bw, bh),
-                    'sub_mask': sub_mask,
-                    'area': area,
-                    'score': final_score,
-                    'color_rgb': np.clip(c_base_rgb * 255.0, 0.0, 255.0),
-                })
+        roi_dir = np.full(roi_de.shape, -1, dtype=np.int8)
+        roi_dir[roi_valid] = np.argmax(
+            roi_delta[roi_valid] @ _LAB_DIRECTION_VECTORS.T, axis=-1
+        ).astype(np.int8)
 
-    # 5. Leaderboard sorting + greedy NMS to avoid picking nested duplicates in the same round
-    candidates.sort(key=lambda c: c['score'], reverse=True)
+        roi_max_de = float(roi_de[roi_valid].max())
+        thresholds = [t for t in base_thresholds if t <= roi_max_de]
+        if not thresholds:
+            thresholds = [min_de_f]
 
-    claimed = np.zeros((H, W), dtype=bool)
+        found = []
+        present_dirs = np.unique(roi_dir[roi_valid])
+        for d in present_dirs:
+            d_mask = (roi_dir == d)
+            d_max_de = float(roi_de[d_mask].max())
+            for thresh in thresholds:
+                if thresh > d_max_de:
+                    break
+                level_mask = (d_mask & (roi_de >= thresh)).astype(np.uint8)
+                num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(level_mask, connectivity=4)
+                for i in range(1, num_labels):
+                    area = int(stats[i, cv2.CC_STAT_AREA])
+                    if area < min_area:
+                        continue
+                    lx = int(stats[i, cv2.CC_STAT_LEFT])
+                    ly = int(stats[i, cv2.CC_STAT_TOP])
+                    bw = int(stats[i, cv2.CC_STAT_WIDTH])
+                    bh = int(stats[i, cv2.CC_STAT_HEIGHT])
+                    sub_mask = (labels[ly:ly + bh, lx:lx + bw] == i)
+                    cand = _score_candidate(x0 + lx, y0 + ly, bw, bh, sub_mask)
+                    if cand is not None:
+                        found.append(cand)
+        return found
+
+    # 3. Initial full-image candidate extraction
+    candidates = _extract_candidates_in_box(0, 0, W, H)
+    if not candidates:
+        return ([], []) if return_colors else []
+
+    # 4. Sequential semi-rendering loop: pick best -> paint onto pred_lab -> refresh affected region
     final_masks = []
     final_colors = []
-    for c in candidates:
+    while candidates and (N <= 0 or len(final_masks) < N):
+        best_idx = max(range(len(candidates)), key=lambda idx: candidates[idx]['score'])
+        best = candidates.pop(best_idx)
+
+        bx, by, bw, bh = best['bbox']
+        bmask = best['sub_mask']
+
+        full_mask = np.zeros((H, W), dtype=np.uint8)
+        full_mask[by:by + bh, bx:bx + bw][bmask] = 255
+        final_masks.append(full_mask)
+        final_colors.append(best['color_rgb'])
+
         if N > 0 and len(final_masks) >= N:
             break
-        x, y, bw, bh = c['bbox']
-        sub_mask = c['sub_mask']
-        overlap_px = int(np.count_nonzero(claimed[y:y + bh, x:x + bw] & sub_mask))
-        if (overlap_px / c['area']) > nms_overlap_threshold:
-            continue
 
-        claimed[y:y + bh, x:x + bw] |= sub_mask
-        full_mask = np.zeros((H, W), dtype=np.uint8)
-        full_mask[y:y + bh, x:x + bw][sub_mask] = 255
-        final_masks.append(full_mask)
-        final_colors.append(c['color_rgb'])
+        # Paint the chosen shape onto pred_lab in-place
+        pred_lab[by:by + bh, bx:bx + bw][bmask] = best['color_lab']
+
+        # Update or drop any existing candidates whose pixels overlap the painted shape
+        bx2, by2 = bx + bw, by + bh
+        updated_candidates = []
+        for c in candidates:
+            cx, cy, cw, ch = c['bbox']
+            cx2, cy2 = cx + cw, cy + ch
+            # Fast bbox rejection
+            if cx2 <= bx or cx >= bx2 or cy2 <= by or cy >= by2:
+                updated_candidates.append(c)
+                continue
+
+            # Compute intersection slice in both masks
+            ix1, iy1 = max(bx, cx), max(by, cy)
+            ix2, iy2 = min(bx2, cx2), min(by2, cy2)
+            b_inter = bmask[iy1 - by:iy2 - by, ix1 - bx:ix2 - bx]
+            c_inter = c['sub_mask'][iy1 - cy:iy2 - cy, ix1 - cx:ix2 - cx]
+            if not np.any(b_inter & c_inter):
+                updated_candidates.append(c)
+                continue
+
+            # Cut out the painted pixels from this candidate; nested residuals inside
+            # best's bbox will be freshly re-extracted below.
+            new_sub = c['sub_mask'].copy()
+            new_sub[iy1 - cy:iy2 - cy, ix1 - cx:ix2 - cx] &= ~b_inter
+            if int(np.count_nonzero(new_sub)) >= min_area:
+                refreshed = _score_candidate(cx, cy, cw, ch, new_sub)
+                if refreshed is not None:
+                    updated_candidates.append(refreshed)
+
+        # Re-extract fresh residual candidates inside the painted shape's bounding box
+        new_cands = _extract_candidates_in_box(bx, by, bx2, by2)
+        updated_candidates.extend(new_cands)
+        candidates = updated_candidates
 
     if return_colors:
         return final_masks, final_colors
@@ -630,7 +666,7 @@ def add_visual_paths(shapes,shape_groups,device,
                      base_color_quantile: float = 0.25,
                      score_exponent: float = 2.0,
                      area_exponent: float = 0.7,
-                     saliency_log_strength: float = 10.0,
+                     saliency_log_strength: float = 2.0,
                      saliency_base_weight: float = 0.05,
                      nms_overlap_threshold: float = 0.5):
     if len(is_opt_list)==0:
@@ -915,23 +951,36 @@ def remove_lowquality_paths(shapes, shape_groups,device,
                 img_height: int,
                 visual_difference_threshold: float = 8.0,
                 struct_path_num: int = 0,
+                saliency_map: np.ndarray = None,
+                saliency_protection: float = 0.8,
                 ):
     img = svg_to_img(img_width,img_height,shapes,shape_groups,device)
     img = rgba_to_rgb(img,device)
+    sal_tensor = None
+    if saliency_map is not None:
+        sal_arr = saliency_map.astype(np.float32)
+        if sal_arr.max() > 1.0:
+            sal_arr = sal_arr / 255.0
+        sal_arr = np.clip(sal_arr, 0.0, 1.0)
+        sal_tensor = torch.from_numpy(sal_arr).to(device=device, dtype=img.dtype)
+
     remove_index_list = []
-    for i in range(len(shapes)):
+    start_idx = max(0, int(struct_path_num))
+    for i in range(start_idx, len(shapes)):
         shapes_copy=[x for j,x in enumerate(shapes) if j != i]
         shape_groups_copy=[x for j,x in enumerate(shape_groups) if j != i]
         for j in range(len(shape_groups_copy)):
             shape_groups_copy[j].shape_ids=torch.tensor([j])
         img_j = svg_to_img(img_width,img_height,shapes_copy,shape_groups_copy,device)
         img_j = rgba_to_rgb(img_j,device)
-        pixel_difference = torch.sum(torch.abs(img_j-img)).item()
-        if pixel_difference<=visual_difference_threshold:
+        diff_map = torch.abs(img_j - img).sum(dim=0)
+        pixel_difference = diff_map.sum().item()
+        eff_threshold = visual_difference_threshold
+        if sal_tensor is not None and pixel_difference > 1e-8:
+            shape_sal = (diff_map * sal_tensor).sum().item() / pixel_difference
+            eff_threshold = visual_difference_threshold * (1.0 - saliency_protection * shape_sal)
+        if pixel_difference <= eff_threshold:
             remove_index_list.append(i)
-
-    if struct_path_num>0:
-        remove_index_list = [x for x in remove_index_list if x >= struct_path_num]
 
     shapes = [x for i,x in enumerate(shapes) if i not in remove_index_list]
     shape_groups = [x for i,x in enumerate(shape_groups) if i not in remove_index_list]
@@ -2206,7 +2255,7 @@ def simplify_struct_shapes(
     shapes: list,
     shape_groups: list,
     target_img: np.ndarray,
-    max_changed_img_pct: float = 0.0005,
+    max_changed_img_pct: float = 0.001,
     max_changed_shape_pct: float = 0.02,
     orig_loss_weight: float = 0.5,
 ):
@@ -2235,24 +2284,28 @@ def simplify_struct_shapes(
                 visible_i = orig_alpha
             vis_area = max(int(torch.sum(visible_i).item()), 1)
 
+            ref_img = curr_img
+            ref_err = curr_err
+            ref_sse = curr_sse
+
             def _accept_best(candidates: List[pydiffvg.Path]) -> bool:
                 nonlocal curr_img, curr_err, curr_sse
                 best = None
                 for cand_path in candidates:
                     shapes_cand = shapes[:i] + [cand_path] + shapes[i + 1 :]
                     cand_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes_cand, shape_groups, device), device)
-                    changed_mask = torch.max(torch.abs(cand_img - curr_img), dim=0)[0] > 0.05
+                    changed_mask = torch.max(torch.abs(cand_img - ref_img), dim=0)[0] > 0.05
                     cand_err = torch.sum((cand_img - target_tensor) ** 2, dim=0)
                     cand_sse = float(torch.sum(cand_err).item())
 
-                    damaging_pixels = int(torch.sum(changed_mask & (cand_err > (curr_err + 0.005))).item())
+                    damaging_pixels = int(torch.sum(changed_mask & (cand_err > (ref_err + 0.005))).item())
                     if (damaging_pixels / total_pixels) > max_changed_img_pct:
                         continue
                     if (damaging_pixels / float(vis_area)) > max_changed_shape_pct:
                         continue
 
                     total_changed = int(torch.sum(changed_mask).item())
-                    if (total_changed / total_pixels) > max_changed_img_pct and cand_sse > curr_sse:
+                    if (total_changed / total_pixels) > max_changed_img_pct and cand_sse > ref_sse:
                         continue
 
                     cand_alpha = _render_alpha_mask(img_width, img_height, [cand_path], device)

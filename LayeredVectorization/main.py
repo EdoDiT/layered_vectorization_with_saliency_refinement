@@ -157,6 +157,30 @@ def svg_optimize_img_struct(device, shapes, shape_groups,
             pbar.update(1)
     return shapes,shape_groups
 
+def handle_length_loss(shapes, is_opt_list: List[int], max_ratio: float = 0.6, weight: float = 1e-5):
+    """Penalize cubic Bezier handles that stretch beyond max_ratio * chord length."""
+    if weight <= 0.0:
+        return 0.0
+    total = None
+    for i, path in enumerate(shapes):
+        if len(is_opt_list) > i and is_opt_list[i] != 1:
+            continue
+        pts = path.points
+        if not path.is_closed or pts.shape[0] < 9 or pts.shape[0] % 3 != 0:
+            continue
+        p0 = pts[0::3].detach()
+        c1 = pts[1::3]
+        c2 = pts[2::3]
+        p1 = torch.roll(p0, shifts=-1, dims=0)
+        limit = max_ratio * torch.norm(p1 - p0, dim=-1)
+        len1 = torch.norm(c1 - p0, dim=-1)
+        len2 = torch.norm(c2 - p1, dim=-1)
+        pen = F.relu(len1 - limit).pow(2).sum() + F.relu(len2 - limit).pow(2).sum()
+        total = pen if total is None else (total + pen)
+    if total is None:
+        return 0.0
+    return total * weight
+
 def svg_optimize_img_visual(device, shapes, shape_groups,
                             target_img: np.ndarray,
                             file_save_path: str,
@@ -189,11 +213,16 @@ def svg_optimize_img_visual(device, shapes, shape_groups,
     if is_path_merging_phase:
         num_iters = 50
 
+    handle_reg_weight = float(train_conf.get("visual_handle_reg_weight", 1e-5))
+    handle_max_ratio = float(train_conf.get("visual_handle_max_ratio", 0.6))
+
     with tqdm(total=num_iters, desc="Processing value", unit="value") as pbar:
         for i in range(num_iters):
             img = svg_to_img(img_width,img_height,shapes,shape_groups,device)
             img = rgba_to_rgb(img,device)
-            loss = F.mse_loss(img, target_img)
+            loss = F.mse_loss(img, target_img) + handle_length_loss(
+                shapes, is_opt_list, max_ratio=handle_max_ratio, weight=handle_reg_weight
+            )
             svg_optimizer.zero_grad()
             loss.backward()
             svg_optimizer.step()
@@ -306,7 +335,7 @@ def layered_vectorization(args,device=None):
             shapes,
             shape_groups,
             target_img,
-            max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.0005),
+            max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.001),
             max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.02),
         )
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_simplified.svg",img_height,img_width,shapes,shape_groups)
@@ -338,7 +367,7 @@ def layered_vectorization(args,device=None):
             base_color_quantile=getattr(args, "visual_base_color_quantile", 0.25),
             score_exponent=getattr(args, "visual_score_exponent", 2.0),
             area_exponent=getattr(args, "visual_area_exponent", 0.7),
-            saliency_log_strength=getattr(args, "visual_saliency_log_strength", 10.0),
+            saliency_log_strength=getattr(args, "visual_saliency_log_strength", 2.0),
             saliency_base_weight=getattr(args, "visual_saliency_base_weight", 0.05),
             nms_overlap_threshold=getattr(args, "visual_nms_overlap_threshold", 0.5),
         )
@@ -360,7 +389,8 @@ def layered_vectorization(args,device=None):
         shapes,shape_groups = remove_lowquality_paths(shapes, shape_groups, device, 
                                                       img_width, img_height, 
                                                       visual_difference_threshold=args.paths_remove_visual_threshold,
-                                                      struct_path_num=struct_path_num)
+                                                      struct_path_num=struct_path_num,
+                                                      saliency_map=saliency_map)
         
         print("Path merging")
         os.makedirs(f"{visual_svgs_save_path}/{i}_merge_paths",exist_ok=True)
