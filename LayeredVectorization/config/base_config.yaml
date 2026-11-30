@@ -13,8 +13,8 @@ paths_merge_distance_threshold: 3
 paths_remove_visual_threshold: 7.0
 
 # Visual refinement candidate selection (CIELAB directional residual layering)
-visual_min_de: 12.0
-visual_de_thresholds: [12.0, 20.0, 30.0, 45.0, 65.0, 90.0]
+visual_min_de: 8.0
+visual_de_thresholds: [8.0, 14.0, 22.0, 32.0, 45.0, 65.0, 90.0]
 visual_base_color_quantile: 0.25
 visual_score_exponent: 2.0
 visual_area_exponent: 0.7
@@ -38,8 +38,8 @@ struct_merge_max_img_change_pct: 0.002
 
 # Structural shape simplification phase (after structural shape merging)
 is_simplify_struct: True
-struct_simplify_max_changed_img_pct: 0.001
-struct_simplify_max_changed_shape_pct: 0.02
+struct_simplify_max_changed_img_pct: 0.0005
+struct_simplify_max_changed_shape_pct: 0.01
 
 # Perform kmeans clustering on target images to reduce color categories
 is_cluster_target_img: True
