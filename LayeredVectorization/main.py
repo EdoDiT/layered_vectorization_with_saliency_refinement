@@ -306,8 +306,8 @@ def layered_vectorization(args,device=None):
             shapes,
             shape_groups,
             target_img,
-            max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.001),
-            max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.05),
+            max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.0005),
+            max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.02),
         )
         pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_simplified.svg",img_height,img_width,shapes,shape_groups)
 
@@ -337,8 +337,9 @@ def layered_vectorization(args,device=None):
             de_thresholds=tuple(getattr(args, "visual_de_thresholds", [12.0, 20.0, 30.0, 45.0, 65.0, 90.0])),
             base_color_quantile=getattr(args, "visual_base_color_quantile", 0.25),
             score_exponent=getattr(args, "visual_score_exponent", 2.0),
+            area_exponent=getattr(args, "visual_area_exponent", 0.7),
             saliency_log_strength=getattr(args, "visual_saliency_log_strength", 10.0),
-            saliency_base_weight=getattr(args, "visual_saliency_base_weight", 0.25),
+            saliency_base_weight=getattr(args, "visual_saliency_base_weight", 0.05),
             nms_overlap_threshold=getattr(args, "visual_nms_overlap_threshold", 0.5),
         )
         if struct_path_num == -1:

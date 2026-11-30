@@ -443,8 +443,9 @@ def select_mask_by_conn_area(
         de_thresholds: tuple = (12.0, 20.0, 30.0, 45.0, 65.0, 90.0),
         base_color_quantile: float = 0.25,
         score_exponent: float = 2.0,
+        area_exponent: float = 0.7,
         saliency_log_strength: float = 10.0,
-        saliency_base_weight: float = 0.25,
+        saliency_base_weight: float = 0.05,
         nms_overlap_threshold: float = 0.5,
         min_area: int = 4,
         return_colors: bool = False,
@@ -521,6 +522,7 @@ def select_mask_by_conn_area(
     candidates = []
     q = float(np.clip(base_color_quantile, 0.0, 1.0))
     p = float(score_exponent)
+    area_exp = float(area_exponent)
 
     present_dirs = np.unique(dir_bin[valid_mask])
     for d in present_dirs:
@@ -558,12 +560,13 @@ def select_mask_by_conn_area(
                 c_base_lab = (rim_w[:, None] * sub_gt_lab[rim_sel]).sum(axis=0) / rim_w_sum
                 c_base_rgb = (rim_w[:, None] * sub_gt_rgb[rim_sel]).sum(axis=0) / rim_w_sum
 
-                # Saliency-weighted ΔE^p reduction achieved by painting this region with c_base
+                # Saliency-weighted ΔE^p reduction with sub-linear area scaling (area^area_exponent)
                 de_after = np.linalg.norm(sub_gt_lab - c_base_lab, axis=-1)
                 gain = (sub_de ** p) - (de_after ** p)
-                final_score = float(np.sum(sub_w * gain))
-                if final_score <= 0.0:
+                raw_score = float(np.sum(sub_w * gain))
+                if raw_score <= 0.0:
                     continue
+                final_score = raw_score * (area ** (area_exp - 1.0))
 
                 candidates.append({
                     'bbox': (x, y, bw, bh),
@@ -626,8 +629,9 @@ def add_visual_paths(shapes,shape_groups,device,
                      de_thresholds: tuple = (12.0, 20.0, 30.0, 45.0, 65.0, 90.0),
                      base_color_quantile: float = 0.25,
                      score_exponent: float = 2.0,
+                     area_exponent: float = 0.7,
                      saliency_log_strength: float = 10.0,
-                     saliency_base_weight: float = 0.25,
+                     saliency_base_weight: float = 0.05,
                      nms_overlap_threshold: float = 0.5):
     if len(is_opt_list)==0:
         is_opt_list = [0 for i in range(len(shapes))]
@@ -647,6 +651,7 @@ def add_visual_paths(shapes,shape_groups,device,
         de_thresholds=de_thresholds,
         base_color_quantile=base_color_quantile,
         score_exponent=score_exponent,
+        area_exponent=area_exponent,
         saliency_log_strength=saliency_log_strength,
         saliency_base_weight=saliency_base_weight,
         nms_overlap_threshold=nms_overlap_threshold,
@@ -1772,6 +1777,13 @@ def merge_struct_shapes(
     img_height, img_width = target_img.shape[:2]
     total_pixels = float(img_height * img_width)
 
+    # Scale Delta-E range by the image's CIELAB color spread (cautious on muted/pastel images)
+    target_lab = _rgb01_to_lab(target_img.astype(np.float32) / 255.0).reshape(-1, 3)
+    lab_std = float(np.linalg.norm(target_lab.std(axis=0)))
+    variety_scale = float(np.clip(lab_std / 30.0, 0.5, 1.25))
+    eff_de_min = color_de_min * variety_scale
+    eff_de_max = color_de_max * variety_scale
+
     # Normalize saliency map to [0, 1] matching (img_height, img_width)
     sal_norm = None
     if saliency_map is not None:
@@ -1833,7 +1845,7 @@ def merge_struct_shapes(
                 sal_i = shape_sals[i_idx]
                 for j_idx in range(i_idx + 1, len(shapes)):
                     pair_sal = max(sal_i, shape_sals[j_idx])
-                    max_de = color_de_max - pair_sal * (color_de_max - color_de_min)
+                    max_de = eff_de_max - pair_sal * (eff_de_max - eff_de_min)
                     if float(np.linalg.norm(lab_i - colors_lab[j_idx])) > max_de:
                         continue
                     pts_j = sampled_curves[j_idx]
@@ -2194,14 +2206,14 @@ def simplify_struct_shapes(
     shapes: list,
     shape_groups: list,
     target_img: np.ndarray,
-    max_changed_img_pct: float = 0.001,
-    max_changed_shape_pct: float = 0.05,
+    max_changed_img_pct: float = 0.0005,
+    max_changed_shape_pct: float = 0.02,
     orig_loss_weight: float = 0.5,
 ):
     """
-    Bottom-to-top pass simplifying each shape: first tries 4-vertex rectangle replacements
-    that preserve the visible image, otherwise prunes Bezier vertices on the original shape
-    while mildly penalizing loss of the original shape's area.
+    Bottom-to-top pass simplifying each shape: first tries 4-vertex rectangle replacements,
+    otherwise prunes Bezier vertices on the original shape. Large visual changes are allowed
+    only if they improve likeness to target_img and keep damaging pixels within thresholds.
     """
     img_height, img_width = target_img.shape[:2]
     total_pixels = float(img_height * img_width)
@@ -2209,6 +2221,8 @@ def simplify_struct_shapes(
 
     with torch.no_grad():
         curr_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes, shape_groups, device), device)
+        curr_err = torch.sum((curr_img - target_tensor) ** 2, dim=0)
+        curr_sse = float(torch.sum(curr_err).item())
         alphas = [_render_alpha_mask(img_width, img_height, [s], device) for s in shapes]
 
         for i in tqdm(range(len(shapes)), desc="Structural simplification", unit="shape"):
@@ -2222,29 +2236,36 @@ def simplify_struct_shapes(
             vis_area = max(int(torch.sum(visible_i).item()), 1)
 
             def _accept_best(candidates: List[pydiffvg.Path]) -> bool:
-                nonlocal curr_img
+                nonlocal curr_img, curr_err, curr_sse
                 best = None
                 for cand_path in candidates:
                     shapes_cand = shapes[:i] + [cand_path] + shapes[i + 1 :]
                     cand_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes_cand, shape_groups, device), device)
-                    changed_pixels = int(torch.sum(torch.max(torch.abs(cand_img - curr_img), dim=0)[0] > 0.05).item())
-                    if (changed_pixels / total_pixels) > max_changed_img_pct:
+                    changed_mask = torch.max(torch.abs(cand_img - curr_img), dim=0)[0] > 0.05
+                    cand_err = torch.sum((cand_img - target_tensor) ** 2, dim=0)
+                    cand_sse = float(torch.sum(cand_err).item())
+
+                    damaging_pixels = int(torch.sum(changed_mask & (cand_err > (curr_err + 0.005))).item())
+                    if (damaging_pixels / total_pixels) > max_changed_img_pct:
                         continue
-                    if (changed_pixels / float(vis_area)) > max_changed_shape_pct:
+                    if (damaging_pixels / float(vis_area)) > max_changed_shape_pct:
                         continue
 
-                    cand_sse = torch.nn.functional.mse_loss(cand_img, target_tensor, reduction="sum").item()
+                    total_changed = int(torch.sum(changed_mask).item())
+                    if (total_changed / total_pixels) > max_changed_img_pct and cand_sse > curr_sse:
+                        continue
+
                     cand_alpha = _render_alpha_mask(img_width, img_height, [cand_path], device)
                     missing_orig_frac = float(torch.sum(orig_alpha & (~cand_alpha)).item()) / float(orig_area)
                     score = cand_sse + orig_loss_weight * missing_orig_frac
 
                     if best is None or score < best[0]:
-                        best = (score, cand_path, cand_img)
+                        best = (score, cand_path, cand_img, cand_err, cand_sse)
 
                 if best is None:
                     return False
 
-                _, shapes[i], curr_img = best
+                _, shapes[i], curr_img, curr_err, curr_sse = best
                 return True
 
             # 1. Try 4-vertex rectangle replacements (full original shape first, then visible part)
