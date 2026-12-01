@@ -705,6 +705,8 @@ def add_visual_paths(shapes,shape_groups,device,
                             )
 
         mask = connect_mask_interior_exterior(mask)
+        if cv2.countNonZero(mask) == 0:
+            continue
         # print(np.max(mask))
         path = init_path_by_mask(mask,epsilon)
         is_pseudo_struct_mask,pseudo_struct_masks,insert_index=insert_in_struct_layer(mask,pseudo_struct_masks)
@@ -902,6 +904,8 @@ def merge_path(shapes,shape_groups,device,
     for i,record in enumerate(record_list):
         if len(record)>1:
             new_mask = connect_mask_interior_exterior(merge_imgs[i])
+            if cv2.countNonZero(new_mask) == 0:
+                continue
             merge_path = init_path_by_mask(new_mask)
             merge_path_group = pydiffvg.ShapeGroup(
                             shape_ids=torch.LongTensor([0]),
@@ -936,15 +940,35 @@ def connect_mask_interior_exterior(mask: Union[np.ndarray,torch.Tensor]):
         mask = (mask).detach().cpu().numpy()
         mask = (mask*255).astype(np.uint8)
     mask = np.where(mask > 1, 255, 0).astype(np.uint8)
-    # contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    contours, _ = cv2.findContours(mask, cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE)
-    contour_areas = [cv2.contourArea(contour) for contour in contours]
-    sorted_contours = sorted(zip(contour_areas, contours), key=lambda x: x[0], reverse=True)
-    if len(contours)>1:
-        for contou in sorted_contours[1:]:
-            closest_pair=find_closest_pair(sorted_contours[0][1],contou[1])  
-            cv2.line(mask, closest_pair[0], closest_pair[1], (0), 3)  # 连接线 
-    return mask
+    contours, hierarchy = cv2.findContours(mask, cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE)
+    if not contours or hierarchy is None or len(contours) <= 1:
+        return mask
+
+    orig_mask = mask.copy()
+    hier = hierarchy[0]
+    for i, contour in enumerate(contours):
+        parent_idx = hier[i][3]
+        if parent_idx == -1:
+            continue
+        depth = 0
+        p = parent_idx
+        while p != -1:
+            depth += 1
+            p = hier[p][3]
+        # Only cut slits from interior holes (odd depth) to their enclosing parent contour
+        if depth % 2 == 1:
+            closest_pair = find_closest_pair(contours[parent_idx], contour)
+            if closest_pair[0] is not None and closest_pair[1] is not None:
+                candidate = mask.copy()
+                cv2.line(candidate, closest_pair[0], closest_pair[1], (0), 3)
+                if cv2.countNonZero(candidate) > 0:
+                    mask = candidate
+                else:
+                    candidate = mask.copy()
+                    cv2.line(candidate, closest_pair[0], closest_pair[1], (0), 1)
+                    if cv2.countNonZero(candidate) > 0:
+                        mask = candidate
+    return mask if cv2.countNonZero(mask) > 0 else orig_mask
 
 def remove_lowquality_paths(shapes, shape_groups,device,
                 img_width: int, 

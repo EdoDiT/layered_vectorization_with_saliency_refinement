@@ -18,8 +18,8 @@ visual_de_thresholds: [8.0, 14.0, 22.0, 32.0, 45.0, 65.0, 90.0]
 visual_base_color_quantile: 0.25
 visual_score_exponent: 2.0
 visual_area_exponent: 0.7
-visual_saliency_log_strength: 2.0
-visual_saliency_base_weight: 0.05
+visual_saliency_log_strength: 1.0
+visual_saliency_base_weight: 0.01
 visual_nms_overlap_threshold: 0.5
 
 # Post-final visual layer grouping (stack & <g>-group visual shapes above their parent structural layer)
