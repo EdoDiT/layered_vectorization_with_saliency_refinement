@@ -1866,7 +1866,7 @@ def merge_struct_shapes(
     color_de_min: float = 8.0,
     color_de_max: float = 12.0,
     saliency_log_strength: float = 10.0,
-    min_overlap_pct: float = 0.05,
+    min_overlap_pct: float = 0.02,
     max_area_change_pct: float = 0.05,
     max_img_change_pct: float = 0.002,
 ):
@@ -1913,7 +1913,10 @@ def merge_struct_shapes(
         sal_norm = np.clip(sal_arr, 0.0, 1.0)
 
     with torch.no_grad():
+        target_tensor = (torch.tensor(target_img, device=device, dtype=torch.float32) / 255.0).permute(2, 0, 1)
         curr_img = rgba_to_rgb(svg_to_img(img_width, img_height, shapes, shape_groups, device), device)
+        curr_err = torch.sum((curr_img - target_tensor) ** 2, dim=0)
+        curr_sse = float(torch.sum(curr_err).item())
 
         alphas = []
         areas = []
@@ -2120,12 +2123,19 @@ def merge_struct_shapes(
                         svg_to_img(img_width, img_height, shapes_cand, groups_cand, device), device
                     )
                     px_diff = torch.max(torch.abs(cand_img - curr_img), dim=0)[0]
-                    changed_area = int(torch.sum(_erode_4conn(px_diff > (own_shift + 1e-3))).item())
-                    img_change_frac = changed_area / total_pixels
-                    shape_change_frac = changed_area / float(ref_vis_area)
+                    changed_mask = _erode_4conn(px_diff > (own_shift + 1e-3))
+                    cand_err = torch.sum((cand_img - target_tensor) ** 2, dim=0)
+                    cand_sse = float(torch.sum(cand_err).item())
+
+                    damaging_area = int(torch.sum(changed_mask & (cand_err > (curr_err + 0.005))).item())
+                    img_change_frac = damaging_area / total_pixels
+                    shape_change_frac = damaging_area / float(ref_vis_area)
                     if img_change_frac > max_img_change_pct:
                         continue
                     if max_area_change_pct is not None and max_area_change_pct > 0 and shape_change_frac > max_area_change_pct:
+                        continue
+                    total_changed = int(torch.sum(changed_mask).item())
+                    if (total_changed / total_pixels) > max_img_change_pct and cand_sse > curr_sse:
                         continue
 
                     if best_cand is None or shape_change_frac < best_cand[0]:
@@ -2199,12 +2209,19 @@ def merge_struct_shapes(
                             svg_to_img(img_width, img_height, shapes_cand, groups_cand, device), device
                         )
                         px_diff = torch.max(torch.abs(cand_img - curr_img), dim=0)[0]
-                        changed_area = int(torch.sum(_erode_4conn(px_diff > (own_shift + 1e-3))).item())
-                        img_change_frac = changed_area / total_pixels
-                        shape_change_frac = changed_area / float(ref_vis_area)
+                        changed_mask = _erode_4conn(px_diff > (own_shift + 1e-3))
+                        cand_err = torch.sum((cand_img - target_tensor) ** 2, dim=0)
+                        cand_sse = float(torch.sum(cand_err).item())
+
+                        damaging_area = int(torch.sum(changed_mask & (cand_err > (curr_err + 0.005))).item())
+                        img_change_frac = damaging_area / total_pixels
+                        shape_change_frac = damaging_area / float(ref_vis_area)
                         if img_change_frac > max_img_change_pct:
                             continue
                         if max_area_change_pct is not None and max_area_change_pct > 0 and shape_change_frac > max_area_change_pct:
+                            continue
+                        total_changed = int(torch.sum(changed_mask).item())
+                        if (total_changed / total_pixels) > max_img_change_pct and cand_sse > curr_sse:
                             continue
                         if best_cand is None or shape_change_frac < best_cand[0]:
                             cand_area = max(int(torch.sum(cand_alpha).item()), 1)
@@ -2234,6 +2251,8 @@ def merge_struct_shapes(
                     place_idx, acc_mid_alphas, acc_mid_areas, acc_mid_sampled, acc_mid_sizes,
                     acc_mid_masks, acc_mid_lids,
                 ) = best_cand
+                curr_err = torch.sum((curr_img - target_tensor) ** 2, dim=0)
+                curr_sse = float(torch.sum(curr_err).item())
                 acc_sampled = _sample_bezier_points(accepted_path.points)
                 acc_size = _shape_bbox_size(acc_sampled)
 
@@ -2258,6 +2277,8 @@ def merge_struct_shapes(
                     curr_img = rgba_to_rgb(
                         svg_to_img(img_width, img_height, shapes, shape_groups, device), device
                     )
+                    curr_err = torch.sum((curr_img - target_tensor) ** 2, dim=0)
+                    curr_sse = float(torch.sum(curr_err).item())
 
                 if has_valid_masks:
                     merged_mask_u8 = np.maximum(flat_masks[i], flat_masks[j])

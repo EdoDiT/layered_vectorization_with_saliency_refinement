@@ -38,7 +38,7 @@ is_merge_struct: True
 struct_merge_distance_scale: 0.60
 struct_merge_color_de_min: 8.0
 struct_merge_color_de_max: 12.0
-struct_merge_min_overlap_pct: 0.05
+struct_merge_min_overlap_pct: 0.02
 struct_merge_max_area_change_pct: 0.05 # null or <= 0 disables relative shape cap
 struct_merge_max_img_change_pct: 0.002
 

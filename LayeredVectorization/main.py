@@ -380,7 +380,7 @@ def layered_vectorization(args,device=None):
             distance_scale=getattr(args, "struct_merge_distance_scale", 0.60),
             color_de_min=getattr(args, "struct_merge_color_de_min", 8.0),
             color_de_max=getattr(args, "struct_merge_color_de_max", 12.0),
-            min_overlap_pct=getattr(args, "struct_merge_min_overlap_pct", 0.05),
+            min_overlap_pct=getattr(args, "struct_merge_min_overlap_pct", 0.02),
             max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", 0.05),
             max_img_change_pct=getattr(args, "struct_merge_max_img_change_pct", 0.002),
         )
