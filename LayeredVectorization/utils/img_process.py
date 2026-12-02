@@ -37,9 +37,18 @@ def rgba_to_rgb(img: torch.Tensor, device, para_bg=None):
     img = img.permute(2, 0, 1)
     return img
 
-def sam_img_seq(device, simp_img_seq: list, masks_save_path: str = "-1", sam_conf: dict = None) -> list:
-    def mask_preprocessing(masks):
+def sam_img_seq(
+    device,
+    simp_img_seq: list,
+    masks_save_path: str = "-1",
+    sam_conf: dict = None,
+    depth_map: np.ndarray = None,
+    depth_quantile: float = 0.10,
+    depth_threshold: float = 0.05,
+) -> list:
+    def mask_preprocessing(masks, compute_depth: bool = False):
         prepro_masks = []
+        depth_scores = []
         for mask in masks:
             filled_mask = filling_mask_holes(mask)
             num_labels, labels = cv2.connectedComponents(filled_mask)
@@ -47,31 +56,65 @@ def sam_img_seq(device, simp_img_seq: list, masks_save_path: str = "-1", sam_con
                 single_region = np.zeros_like(mask)
                 single_region[labels == i] = 255
                 prepro_masks.append(single_region)
+                if compute_depth:
+                    # Measure depth on original (unfilled) SAM pixels so enclosed background holes
+                    # do not distort a foreground object's depth score.
+                    unfilled = (single_region > 0) & (mask > 0)
+                    vals = depth_map[unfilled] if np.any(unfilled) else depth_map[single_region > 0]
+                    depth_scores.append(float(np.quantile(vals, depth_quantile)) if vals.size > 0 else 0.0)
+        if compute_depth:
+            return prepro_masks, depth_scores
         return prepro_masks
-    
+
     def sorted_masks(masks):
-        area_list=[]
-        for mask in masks:
-            area = cv2.countNonZero(mask)
-            area_list.append(area)
-        sorted_indices = sorted(range(len(area_list)), key=lambda k: area_list[k])
-        sorted_indices.reverse()
-        sorted_masks = []
-        for i in sorted_indices:
-            sorted_masks.append(masks[i])
-        return sorted_masks
-    
+        area_list = [cv2.countNonZero(mask) for mask in masks]
+        sorted_indices = sorted(range(len(area_list)), key=lambda k: area_list[k], reverse=True)
+        return [masks[i] for i in sorted_indices]
+
+    def sorted_masks_by_depth(masks, depth_scores):
+        if len(masks) <= 1:
+            return masks
+        items = [
+            (depth_scores[i], cv2.countNonZero(masks[i]), masks[i])
+            for i in range(len(masks))
+        ]
+        # Sort farthest-first (smallest inverse depth first), tie-breaking by largest area first
+        items.sort(key=lambda x: (x[0], -x[1]))
+
+        # Group masks with depth within depth_threshold of the group's start, then sort each group by area descending
+        ordered = []
+        group = [items[0]]
+        group_start_depth = items[0][0]
+        for item in items[1:]:
+            if item[0] - group_start_depth <= depth_threshold:
+                group.append(item)
+            else:
+                group.sort(key=lambda x: (-x[1], x[0]))
+                ordered.extend(m for _, _, m in group)
+                group = [item]
+                group_start_depth = item[0]
+        group.sort(key=lambda x: (-x[1], x[0]))
+        ordered.extend(m for _, _, m in group)
+        return ordered
+
     all_masks = []
     with tqdm(total=len(simp_img_seq), desc="Processing image", unit="value") as pbar:
-        for i,simp_img in enumerate(simp_img_seq):
+        for i, simp_img in enumerate(simp_img_seq):
             if masks_save_path != "-1":
                 masks_save_path_i = f"{masks_save_path}/{i+1}"
-                os.makedirs(masks_save_path_i,exist_ok=True)
+                os.makedirs(masks_save_path_i, exist_ok=True)
                 masks = sam_image(device, simp_img, masks_save_path_i, sam_conf)
             else:
                 masks = sam_image(device, simp_img, "-1", sam_conf)
-            masks = mask_preprocessing(masks)
-            all_masks.append(sorted_masks(masks))
+
+            if depth_map is not None and len(masks) > 0:
+                # Keep the full-canvas background mask (masks[0]) pinned at index 0
+                canvas_mask = masks[0]
+                fg_masks, fg_depths = mask_preprocessing(masks[1:], compute_depth=True)
+                all_masks.append([canvas_mask] + sorted_masks_by_depth(fg_masks, fg_depths))
+            else:
+                masks = mask_preprocessing(masks)
+                all_masks.append(sorted_masks(masks))
             pbar.update(1)
     all_masks.reverse()
     all_masks = [mask for sublist in all_masks for mask in sublist]

@@ -27,6 +27,12 @@ is_group_visual_shapes: True
 visual_group_min_overlap_ratio: 0.10
 visual_group_max_img_change_pct: 0.001
 
+# Structural mask sorting within each simplification level ("depth" or "area")
+struct_sort_mode: "depth"
+struct_depth_model: "depth-anything/Depth-Anything-V2-Small-hf"
+struct_depth_quantile: 0.10
+struct_depth_threshold: 0.05
+
 # Structural shape merging phase (after color fitting, before concave simplification)
 is_merge_struct: True
 struct_merge_distance_scale: 0.60

@@ -9,3 +9,5 @@ __pycache__/
 **/struct&visual_svgs/
 **/__pycache__/
 **/.venv/
+**/current_results/
+**/comparisons/

@@ -252,6 +252,42 @@ def compute_saliency_map(device: torch.device, target_img: np.ndarray):
     pred_saliency = postprocess_img(pic, target_img) # restore the image to its original size as the result
     return pred_saliency
 
+def compute_depth_map(
+    device: torch.device,
+    target_img: np.ndarray,
+    model_name: str = "depth-anything/Depth-Anything-V2-Small-hf",
+) -> np.ndarray:
+    """Compute a normalized [0, 1] relative inverse-depth map (0 = farthest, 1 = closest)."""
+    from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+
+    img_height, img_width = target_img.shape[:2]
+    processor = AutoImageProcessor.from_pretrained(model_name)
+    model = AutoModelForDepthEstimation.from_pretrained(model_name).to(device)
+    model.eval()
+
+    pil_img = Image.fromarray(target_img)
+    inputs = processor(images=pil_img, return_tensors="pt").to(device)
+    with torch.no_grad():
+        predicted_depth = model(**inputs).predicted_depth
+
+    depth = F.interpolate(
+        predicted_depth.unsqueeze(1),
+        size=(img_height, img_width),
+        mode="bicubic",
+        align_corners=False,
+    ).squeeze().detach().cpu().numpy().astype(np.float32)
+
+    lo, hi = np.percentile(depth, [2.0, 98.0])
+    if hi > lo:
+        depth = np.clip((depth - lo) / (hi - lo), 0.0, 1.0)
+    else:
+        depth = np.zeros_like(depth, dtype=np.float32)
+
+    del model, processor, inputs, predicted_depth
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return depth
+
 def layered_vectorization(args,device=None):
     simp_img_seq_save_path = f"./workdir/{args.file_save_name}/simplified_image_sequence"
     os.makedirs(simp_img_seq_save_path,exist_ok=True)
@@ -279,8 +315,29 @@ def layered_vectorization(args,device=None):
     target_img = simp_img_seq[0]
     img_height, img_width = target_img.shape[:2]
 
+    depth_map = None
+    if getattr(args, "struct_sort_mode", "depth") == "depth":
+        print("Computing Depth Map...")
+        depth_map = compute_depth_map(
+            device,
+            target_img,
+            model_name=getattr(args, "struct_depth_model", "depth-anything/Depth-Anything-V2-Small-hf"),
+        )
+        cv2.imwrite(
+            f"./workdir/{args.file_save_name}/depth_map.png",
+            (depth_map * 255.0).astype(np.uint8),
+        )
+
     print("SAM...")
-    masks = sam_img_seq(device,simp_img_seq,masks_save_path,args.sam)
+    masks = sam_img_seq(
+        device,
+        simp_img_seq,
+        masks_save_path,
+        args.sam,
+        depth_map=depth_map,
+        depth_quantile=getattr(args, "struct_depth_quantile", 0.10),
+        depth_threshold=getattr(args, "struct_depth_threshold", 0.05),
+    )
 
     print("Layered Structure Reconstruction...")
     # Structural layer optimization.
