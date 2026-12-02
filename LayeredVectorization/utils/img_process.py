@@ -2161,7 +2161,7 @@ def merge_struct_shapes(
                 # 5b. Push-down fallback for blocked bridges: if a bridge at i failed because it painted over
                 #     foreground shapes sitting below i (in 1..i-1), try placing it right below the lowest
                 #     blocking shape p >= 1 so the bridge is tucked behind the foreground.
-                if best_cand is None and tier == 1 and i > 1:
+                if False and best_cand is None and tier == 1 and i > 1:  # disabled: avoid pushing foreground shapes behind background layers
                     mask_i_inv_u8 = (
                         np.where(alphas[i].detach().cpu().numpy(), 0, 255).astype(np.uint8)
                         if has_valid_masks else None
