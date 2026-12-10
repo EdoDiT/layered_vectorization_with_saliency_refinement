@@ -11,6 +11,7 @@ from sds_image_simplicity import sds_based_simplification
 import pydiffvg
 import yaml
 import cv2
+from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 
 def init_diffvg(device: torch.device,
                 use_gpu: bool = torch.cuda.is_available(),
@@ -237,14 +238,14 @@ def svg_optimize_img_visual(device, shapes, shape_groups,
 
 def compute_saliency_map(device: torch.device, target_img: np.ndarray):
     model = TranSalNet()
-    model.load_state_dict(torch.load(r'./TranSalNet/pretrained_models/TranSalNet_Res.pth'))
+    model.load_state_dict(torch.load(r'./TranSalNet/pretrained_models/TranSalNet_Res.pth', map_location=device))
     model = model.to(device) 
     model.eval()
     img = preprocess_img(target_img) # padding and resizing input image into 384x288
     img = np.array(img)/255.
     img = np.expand_dims(np.transpose(img,(2,0,1)),axis=0)
     img = torch.from_numpy(img)
-    img = img.type(torch.cuda.FloatTensor).to(device)
+    img = img.to(device, dtype=torch.float32)
     pred_saliency = model(img)
     toPIL = transforms.ToPILImage()
     pic = toPIL(pred_saliency.squeeze())
@@ -287,6 +288,51 @@ def compute_depth_map(
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return depth
+
+def compute_depth_map_dpt(device: torch.device, target_img: np.ndarray, hf_id="Intel/dpt-beit-base-384", larger_is_closer=True, normalize=True):
+    """Relative depth for the (RGB, uint8) target image.
+    Returns float32 [H, W]; larger value = farther (back-to-front).
+    If normalize, rescaled to [0, 1] so a depth threshold is comparable
+    across images."""
+    H, W = target_img.shape[:2]
+
+    processor = AutoImageProcessor.from_pretrained(hf_id)
+    model = AutoModelForDepthEstimation.from_pretrained(hf_id).to(device).eval()
+
+    inputs = processor(images=Image.fromarray(target_img), return_tensors="pt").to(device)
+    with torch.no_grad():
+        pred = model(**inputs).predicted_depth
+    if pred.dim() == 3:             # (1, H', W')
+        pred = pred.unsqueeze(1)    # (1, 1, H', W')
+
+    pred = F.interpolate(pred, size=(H, W), mode="bilinear", align_corners=False)
+    depth = pred.squeeze().cpu().numpy().astype(np.float32)
+
+    if larger_is_closer:
+        depth = -depth
+
+    del processor, model
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    if normalize:
+        d_lo, d_hi = float(depth.min()), float(depth.max())
+        depth = (depth - d_lo) / max(d_hi - d_lo, 1e-8)
+
+    return depth
+
+def clone_svg_state(shapes, shape_groups, layerd_struct_masks):
+    """Independent copy of the structural SVG state, so a second merge strategy can run on the same input."""
+    def _t(x):
+        return x.detach().clone() if torch.is_tensor(x) else x
+    shapes_c = [pydiffvg.Path(num_control_points=_t(s.num_control_points), points=_t(s.points),
+                              is_closed=s.is_closed, stroke_width=_t(s.stroke_width))
+                for s in shapes]
+    groups_c = [pydiffvg.ShapeGroup(shape_ids=_t(g.shape_ids), fill_color=_t(g.fill_color),
+                                    use_even_odd_rule=g.use_even_odd_rule, stroke_color=_t(g.stroke_color))
+                for g in shape_groups]
+    masks_c = [[m.copy() for m in layer] for layer in layerd_struct_masks]
+    return shapes_c, groups_c, masks_c
 
 def layered_vectorization(args,device=None):
     simp_img_seq_save_path = f"./workdir/{args.file_save_name}/simplified_image_sequence"
@@ -350,6 +396,22 @@ def layered_vectorization(args,device=None):
                                                   struct_svgs_save_path,
                                                   args.train,
                                                   args.base_lr)
+
+    outline_shape_groups = [
+        pydiffvg.ShapeGroup(
+            shape_ids=group.shape_ids,
+            fill_color=torch.FloatTensor([1, 1, 1, 1]),
+            stroke_color=torch.FloatTensor([0, 0, 0, 1])
+        )
+        for group in shape_groups
+    ]
+    original_stroke_widths = [s.stroke_width.clone() for s in shapes]
+    for s in shapes:
+        s.stroke_width = torch.tensor(1.5)
+    pydiffvg.save_svg(f"./workdir/{args.file_save_name}/pre-color-fitting.svg", img_height, img_width, shapes, outline_shape_groups)
+    for s, w in zip(shapes, original_stroke_widths):
+        s.stroke_width = w
+    
     if args.color_fitting_type not in ["dominan","median","mse"]:
         raise ValueError(f"args.color_fitting_type can only be 'dominan', 'median', or 'mse', but the values passed in are {args.color_fitting_type}")
     if args.color_fitting_type == "dominan":
@@ -368,35 +430,81 @@ def layered_vectorization(args,device=None):
     saliency_map = compute_saliency_map(device,target_img)
     cv2.imwrite(f"./workdir/{args.file_save_name}/saliency_map.png", saliency_map, [int(cv2.IMWRITE_JPEG_QUALITY), 100])
 
-    if getattr(args, "is_merge_struct", True):
-        print("Structural Shape Merging...")
-        shapes,shape_groups,layerd_struct_masks = merge_struct_shapes(
-            device,
-            shapes,
-            shape_groups,
-            target_img,
-            layerd_struct_masks,
-            saliency_map=saliency_map,
-            distance_scale=getattr(args, "struct_merge_distance_scale", 0.60),
-            color_de_min=getattr(args, "struct_merge_color_de_min", 8.0),
-            color_de_max=getattr(args, "struct_merge_color_de_max", 12.0),
-            min_overlap_pct=getattr(args, "struct_merge_min_overlap_pct", 0.02),
-            max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", 0.05),
-            max_img_change_pct=getattr(args, "struct_merge_max_img_change_pct", 0.002),
-        )
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_merged.svg",img_height,img_width,shapes,shape_groups)
-    if getattr(args, "is_simplify_struct", True):
-        print("Structural Simplification...")
-        shapes,shape_groups = simplify_struct_shapes(
-            device,
-            shapes,
-            shape_groups,
-            target_img,
-            max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.001),
-            max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.02),
-        )
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_simplified.svg",img_height,img_width,shapes,shape_groups)
+    # Structural merging + simplification. struct_merge_strategy picks the merge that feeds visual refinement:
+    # "design" = merge_struct_shapes (design_additions), "depth" = merge_path with a depth map (our main branch).
+    # With struct_merge_compare the other strategy also runs on a copy of the same input
+    # (saved as struct_merged_<strategy>.svg / struct_simplified_<strategy>.svg).
+    merge_strategy = getattr(args, "struct_merge_strategy", "design")
+    if merge_strategy not in ("design", "depth"):
+        raise ValueError(f"struct_merge_strategy must be 'design' or 'depth', got {merge_strategy}")
+    is_merge = getattr(args, "is_merge_struct", True)
+    is_compare = is_merge and getattr(args, "struct_merge_compare", False)
+    dpt = None
+    if is_merge and (merge_strategy == "depth" or is_compare):
+        print("Computing DPT Depth Map (for depth merge)...")
+        dpt = compute_depth_map_dpt(device, target_img)
 
+    def save_stage(stage, strategy, is_main, stage_shapes, stage_groups):
+        if is_main:
+            pydiffvg.save_svg(f"./workdir/{args.file_save_name}/{stage}.svg", img_height, img_width, stage_shapes, stage_groups)
+        if is_compare:
+            pydiffvg.save_svg(f"./workdir/{args.file_save_name}/{stage}_{strategy}.svg", img_height, img_width, stage_shapes, stage_groups)
+
+    def merge_and_simplify(strategy, is_main, shapes, shape_groups, layerd_struct_masks):
+        if is_merge:
+            if strategy == "design":
+                print("Structural Shape Merging...")
+                shapes,shape_groups,layerd_struct_masks = merge_struct_shapes(
+                    device,
+                    shapes,
+                    shape_groups,
+                    target_img,
+                    layerd_struct_masks,
+                    saliency_map=saliency_map,
+                    distance_scale=getattr(args, "struct_merge_distance_scale", 0.60),
+                    color_de_min=getattr(args, "struct_merge_color_de_min", 8.0),
+                    color_de_max=getattr(args, "struct_merge_color_de_max", 12.0),
+                    min_overlap_pct=getattr(args, "struct_merge_min_overlap_pct", 0.02),
+                    max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", 0.05),
+                    max_img_change_pct=getattr(args, "struct_merge_max_img_change_pct", 0.002),
+                )
+            else:
+                # Structural path merging
+                pseudo_struct_masks = [mask for sublist in layerd_struct_masks for mask in sublist]
+                is_opt_list = []
+                struct_path_num = len(shapes)
+                print("Structural Path Merging...")
+                shapes, shape_groups, pseudo_struct_masks, is_opt_list, struct_path_num = merge_path(
+                    shapes, shape_groups, device,
+                    img_width, img_height,
+                    struct_path_num,
+                    pseudo_struct_masks,
+                    is_opt_list,
+                    color_threshold=args.struct_merge_color_threshold,
+                    overlapping_area_threshold=args.struct_merge_distance_threshold,
+                    depth_map=dpt,
+                    depth_threshold=args.struct_merge_depth_threshold
+                )
+                layerd_struct_masks = [pseudo_struct_masks]  # re-flattened before visual refinement
+            save_stage("struct_merged", strategy, is_main, shapes, shape_groups)
+        if getattr(args, "is_simplify_struct", True):
+            print("Structural Simplification...")
+            shapes,shape_groups = simplify_struct_shapes(
+                device,
+                shapes,
+                shape_groups,
+                target_img,
+                max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.001),
+                max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.02),
+            )
+            save_stage("struct_simplified", strategy, is_main, shapes, shape_groups)
+        return shapes, shape_groups, layerd_struct_masks
+
+    if is_compare:
+        other = "depth" if merge_strategy == "design" else "design"
+        merge_and_simplify(other, False, *clone_svg_state(shapes, shape_groups, layerd_struct_masks))
+    shapes, shape_groups, layerd_struct_masks = merge_and_simplify(
+        merge_strategy, True, shapes, shape_groups, layerd_struct_masks)
     print("Visual Refinement...")
     pseudo_struct_masks = [mask for sublist in layerd_struct_masks for mask in sublist]
     is_opt_list = []

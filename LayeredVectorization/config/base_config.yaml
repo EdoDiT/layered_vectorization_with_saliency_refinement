@@ -42,6 +42,16 @@ struct_merge_min_overlap_pct: 0.02
 struct_merge_max_area_change_pct: 0.05 # null or <= 0 disables relative shape cap
 struct_merge_max_img_change_pct: 0.002
 
+# Which structural merge feeds visual refinement: "design" (merge_struct_shapes) or "depth" (merge_path with DPT depth, our main branch)
+struct_merge_strategy: "design"
+# Also run the other strategy on a copy of the same input; saves struct_merged_<strategy>.svg / struct_simplified_<strategy>.svg
+struct_merge_compare: True
+
+# Structural path merging (depth-aware), run once before visual refinement
+struct_merge_color_threshold: 0.1
+struct_merge_distance_threshold: 3
+struct_merge_depth_threshold: 0.1
+
 # Structural shape simplification phase (after structural shape merging)
 is_simplify_struct: True
 struct_simplify_max_changed_img_pct: 0.0005
