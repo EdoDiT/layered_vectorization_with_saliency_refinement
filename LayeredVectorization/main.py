@@ -289,10 +289,10 @@ def compute_depth_map(
     return depth
 
 def layered_vectorization(args,device=None):
+    out_dir = os.path.join(getattr(args, "save_root", "./workdir"), args.file_save_name)
     simp_img_seq_save_path = f"{out_dir}/simplified_image_sequence"
     os.makedirs(simp_img_seq_save_path,exist_ok=True)
     all_simp_img_seq_save_path = "-1"
-    out_dir = os.path.join(getattr(args, "save_root", "./workdir"), args.file_save_name)
     if args.is_save_all_simp_img_seq:
         all_simp_img_seq_save_path = f"{out_dir}/all_simplified_image_sequence"
         os.makedirs(all_simp_img_seq_save_path,exist_ok=True)
