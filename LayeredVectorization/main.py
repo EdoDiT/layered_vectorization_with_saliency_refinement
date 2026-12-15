@@ -12,6 +12,8 @@ import pydiffvg
 import yaml
 import cv2
 
+out_dir = os.path.join(getattr(args, "save_root", "./workdir"), args.file_save_name)
+
 def init_diffvg(device: torch.device,
                 use_gpu: bool = torch.cuda.is_available(),
                 print_timing: bool = False):
@@ -237,14 +239,14 @@ def svg_optimize_img_visual(device, shapes, shape_groups,
 
 def compute_saliency_map(device: torch.device, target_img: np.ndarray):
     model = TranSalNet()
-    model.load_state_dict(torch.load(r'./TranSalNet/pretrained_models/TranSalNet_Res.pth'))
+    model.load_state_dict(torch.load(r'./TranSalNet/pretrained_models/TranSalNet_Res.pth', map_location=device))
     model = model.to(device) 
     model.eval()
     img = preprocess_img(target_img) # padding and resizing input image into 384x288
     img = np.array(img)/255.
     img = np.expand_dims(np.transpose(img,(2,0,1)),axis=0)
     img = torch.from_numpy(img)
-    img = img.type(torch.cuda.FloatTensor).to(device)
+    img = img.to(device, dtype=torch.float32)
     pred_saliency = model(img)
     toPIL = transforms.ToPILImage()
     pic = toPIL(pred_saliency.squeeze())
@@ -289,21 +291,21 @@ def compute_depth_map(
     return depth
 
 def layered_vectorization(args,device=None):
-    simp_img_seq_save_path = f"./workdir/{args.file_save_name}/simplified_image_sequence"
+    simp_img_seq_save_path = f"{out_dir}/simplified_image_sequence"
     os.makedirs(simp_img_seq_save_path,exist_ok=True)
     all_simp_img_seq_save_path = "-1"
     if args.is_save_all_simp_img_seq:
-        all_simp_img_seq_save_path = f"./workdir/{args.file_save_name}/all_simplified_image_sequence"
+        all_simp_img_seq_save_path = f"{out_dir}/all_simplified_image_sequence"
         os.makedirs(all_simp_img_seq_save_path,exist_ok=True)
     masks_save_path=-1
     if args.is_save_masks:
-        masks_save_path = f"./workdir/{args.file_save_name}/masks"
+        masks_save_path = f"{out_dir}/masks"
         os.makedirs(masks_save_path,exist_ok=True)
-    struct_svgs_save_path = f"./workdir/{args.file_save_name}/struct_svgs"
+    struct_svgs_save_path = f"{out_dir}/struct_svgs"
     os.makedirs(struct_svgs_save_path,exist_ok=True)
-    visual_svgs_save_path = f"./workdir/{args.file_save_name}/struct&visual_svgs"
+    visual_svgs_save_path = f"{out_dir}/struct&visual_svgs"
     os.makedirs(visual_svgs_save_path,exist_ok=True)
-    layerd_struct_save_path = f"./workdir/{args.file_save_name}/layerd_struct"
+    layerd_struct_save_path = f"{out_dir}/layerd_struct"
     os.makedirs(layerd_struct_save_path,exist_ok=True)
 
     print("SDS-based Simplification...")
@@ -324,7 +326,7 @@ def layered_vectorization(args,device=None):
             model_name=getattr(args, "struct_depth_model", "depth-anything/Depth-Anything-V2-Small-hf"),
         )
         cv2.imwrite(
-            f"./workdir/{args.file_save_name}/depth_map.png",
+            f"{out_dir}/depth_map.png",
             (depth_map * 255.0).astype(np.uint8),
         )
 
@@ -355,18 +357,18 @@ def layered_vectorization(args,device=None):
     if args.color_fitting_type == "dominan":
         shape_groups,target_img_cluster = color_fitting(shape_groups, target_img, layerd_struct_masks, args.is_cluster_target_img, args.kmeas_k)
         target_img_cluster_ = Image.fromarray(target_img_cluster)
-        target_img_cluster_.save(f"./workdir/{args.file_save_name}/cluster_img.png")
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
+        target_img_cluster_.save(f"{out_dir}/cluster_img.png")
+        pydiffvg.save_svg(f"{out_dir}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
     elif args.color_fitting_type == "median":
         shape_groups,target_img_cluster = median_color_fitting(device, shapes, shape_groups, target_img, args.is_cluster_target_img, args.kmeas_k)
         target_img_cluster_ = Image.fromarray(target_img_cluster)
-        target_img_cluster_.save(f"./workdir/{args.file_save_name}/cluster_img.png")
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
+        target_img_cluster_.save(f"{out_dir}/cluster_img.png")
+        pydiffvg.save_svg(f"{out_dir}/color-adjusted.svg",img_height,img_width,shapes,shape_groups)
     else:
         target_img_cluster = target_img
     # Compute saliency map once and reuse in both structural merging and visual refinement
     saliency_map = compute_saliency_map(device,target_img)
-    cv2.imwrite(f"./workdir/{args.file_save_name}/saliency_map.png", saliency_map, [int(cv2.IMWRITE_JPEG_QUALITY), 100])
+    cv2.imwrite(f"{out_dir}/saliency_map.png", saliency_map, [int(cv2.IMWRITE_JPEG_QUALITY), 100])
 
     if getattr(args, "is_merge_struct", True):
         print("Structural Shape Merging...")
@@ -384,7 +386,7 @@ def layered_vectorization(args,device=None):
             max_area_change_pct=getattr(args, "struct_merge_max_area_change_pct", 0.05),
             max_img_change_pct=getattr(args, "struct_merge_max_img_change_pct", 0.002),
         )
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_merged.svg",img_height,img_width,shapes,shape_groups)
+        pydiffvg.save_svg(f"{out_dir}/struct_merged.svg",img_height,img_width,shapes,shape_groups)
     if getattr(args, "is_simplify_struct", True):
         print("Structural Simplification...")
         shapes,shape_groups = simplify_struct_shapes(
@@ -395,7 +397,7 @@ def layered_vectorization(args,device=None):
             max_changed_img_pct=getattr(args, "struct_simplify_max_changed_img_pct", 0.001),
             max_changed_shape_pct=getattr(args, "struct_simplify_max_changed_shape_pct", 0.02),
         )
-        pydiffvg.save_svg(f"./workdir/{args.file_save_name}/struct_simplified.svg",img_height,img_width,shapes,shape_groups)
+        pydiffvg.save_svg(f"{out_dir}/struct_simplified.svg",img_height,img_width,shapes,shape_groups)
 
     print("Visual Refinement...")
     pseudo_struct_masks = [mask for sublist in layerd_struct_masks for mask in sublist]
@@ -467,7 +469,7 @@ def layered_vectorization(args,device=None):
                                                     count,
                                                     struct_path_num,
                                                     is_path_merging_phase=True)
-    pydiffvg.save_svg(f"./workdir/{args.file_save_name}/final.svg",img_width,img_height,shapes,shape_groups)
+    pydiffvg.save_svg(f"{out_dir}/final.svg",img_width,img_height,shapes,shape_groups)
 
     if getattr(args, "is_group_visual_shapes", True):
         print("Post-Final Visual Layer Grouping...")
@@ -482,7 +484,7 @@ def layered_vectorization(args,device=None):
             max_img_change_pct=getattr(args, "visual_group_max_img_change_pct", 0.001),
         )
         save_grouped_svg(
-            f"./workdir/{args.file_save_name}/final_grouped.svg",
+            f"{out_dir}/final_grouped.svg",
             img_width,
             img_height,
             grouped_shapes,
@@ -499,31 +501,13 @@ def load_config(file_path,args):
 
 
 if __name__ == "__main__":
-    # parser = argparse.ArgumentParser(description="layered_image_vectorization",)
-    # parser.add_argument("-c", "--config", type=str, default="./config/base_config.yaml",help="YAML/YML file for configuration.")
-    # parser.add_argument("-timg", "--target_image", default="./target_imgs/Snipaste_2024-11-19_16-31-12.png", type=str)
-    # parser.add_argument("-fsn", "--file_save_name", type=str, default="man",help="Files save name.")
+    parser = argparse.ArgumentParser(description="layered_image_vectorization",)
+    parser.add_argument("-c", "--config", type=str, default=".config/base_config.yaml", help="YAML/YML file for configuration.")
+    parser.add_argument("-timg", "--target_image", type=str, help="Path to the target image.")
+    parser.add_argument("-fsn", "--file_save_name", type=str, help="Files save name.")
 
-    # args = parser.parse_args()
-    # args = load_config(args.config,args)
-    # device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
-    # init_diffvg(device=device)
-    # layered_vectorization(args,device)
-
-    import glob
-    # 定义文件夹路径
-    folder_path = '/home/sagemaker-user/layered_vectorization/LayeredVectorization/target_imgs'
-    # 获取所有 PNG 文件的路径
-    png_files = glob.glob(f'{folder_path}/*.png')
-
-    for i,file_path in enumerate(png_files):
-        parser = argparse.ArgumentParser(description="layered_image_vectorization",)
-        parser.add_argument("-c", "--config", type=str, default="./config/base_config.yaml",help="YAML/YML file for configuration.")
-        parser.add_argument("-timg", "--target_image", default=file_path, type=str)
-        parser.add_argument("-fsn", "--file_save_name", type=str, default=f"004/{file_path.split('/')[-1]}",help="Files save name.")
-
-        args = parser.parse_args()
-        args = load_config(args.config,args)
-        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        init_diffvg(device=device)
-        layered_vectorization(args,device)
+    args = parser.parse_args()
+    args = load_config(args.config,args)
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    init_diffvg(device=device)
+    layered_vectorization(args,device)

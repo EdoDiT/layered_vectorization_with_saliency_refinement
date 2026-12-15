@@ -12,6 +12,9 @@ paths_merge_color_threshold: 0.07
 paths_merge_distance_threshold: 3
 paths_remove_visual_threshold: 7.0
 
+# Output directory for saving intermediate and final results
+save_root: "./workdir/design"
+
 # Visual refinement candidate selection (CIELAB directional residual layering)
 visual_min_de: 6.0
 visual_de_thresholds: [6.0, 11.0, 18.0, 28.0, 42.0, 62.0, 88.0]
@@ -29,9 +32,9 @@ visual_group_max_img_change_pct: 0.001
 
 # Structural mask sorting within each simplification level ("depth" or "area")
 struct_sort_mode: "depth"
-struct_depth_model: "depth-anything/Depth-Anything-V2-Small-hf"
+struct_depth_model: "Intel/dpt-beit-base-384"
 struct_depth_quantile: 0.10
-struct_depth_threshold: 0.05
+struct_depth_threshold: 0.1
 
 # Structural shape merging phase (after color fitting, before concave simplification)
 is_merge_struct: True
