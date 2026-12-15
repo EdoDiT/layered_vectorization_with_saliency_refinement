@@ -12,8 +12,6 @@ import pydiffvg
 import yaml
 import cv2
 
-out_dir = os.path.join(getattr(args, "save_root", "./workdir"), args.file_save_name)
-
 def init_diffvg(device: torch.device,
                 use_gpu: bool = torch.cuda.is_available(),
                 print_timing: bool = False):
@@ -294,6 +292,7 @@ def layered_vectorization(args,device=None):
     simp_img_seq_save_path = f"{out_dir}/simplified_image_sequence"
     os.makedirs(simp_img_seq_save_path,exist_ok=True)
     all_simp_img_seq_save_path = "-1"
+    out_dir = os.path.join(getattr(args, "save_root", "./workdir"), args.file_save_name)
     if args.is_save_all_simp_img_seq:
         all_simp_img_seq_save_path = f"{out_dir}/all_simplified_image_sequence"
         os.makedirs(all_simp_img_seq_save_path,exist_ok=True)
