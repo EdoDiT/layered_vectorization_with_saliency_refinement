@@ -13,7 +13,7 @@ paths_merge_distance_threshold: 3
 paths_remove_visual_threshold: 7.0
 
 # Output directory for saving intermediate and final results
-save_root: "./workdir/design"
+save_root: "./workdir/depth_augmented"
 
 # Visual refinement candidate selection (CIELAB directional residual layering)
 visual_min_de: 6.0
