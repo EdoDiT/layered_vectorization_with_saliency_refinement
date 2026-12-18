@@ -1,0 +1,2353 @@
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/controlnet_aux/mediapipe_face/mediapipe_face_common.py:7: UserWarning: The module 'mediapipe' is not installed. The package will have limited functionality. Please install it using the command: pip install 'mediapipe'
+  warnings.warn(
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_5m_224 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_5m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_11m_224 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_11m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_21m_224 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_21m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_21m_384 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_21m_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/teng.long/.conda/envs/lv/lib/python3.10/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_21m_512 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_21m_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+Evaluating SVGs:   0%|          | 0/25 [00:00<?, ?it/s]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  20%|█▉        | 50/256 [00:00<00:00, 499.17it/s][A
+Counting slivers:  82%|████████▏ | 210/256 [00:00<00:00, 1114.77it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:09, 26.78it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:09, 26.19it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:09, 26.13it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 25.86it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 25.83it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 25.70it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 25.63it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 25.58it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 25.37it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:08, 25.25it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:08, 25.37it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:08, 25.29it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 25.28it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 25.06it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 25.21it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 25.04it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 25.08it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 25.13it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:07, 25.00it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:07, 25.08it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 25.07it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 24.93it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.93it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 23.40it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:02<00:07, 23.64it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 24.05it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 24.41it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:06, 24.58it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:06, 24.85it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 24.88it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 24.53it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 24.42it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:03<00:06, 24.27it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 24.05it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.97it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.95it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 24.01it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 23.83it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.93it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 23.95it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:04<00:05, 23.99it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 24.06it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 24.18it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 24.20it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:04, 24.20it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 24.08it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 24.08it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 24.09it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:05<00:04, 24.08it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.98it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 24.05it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 24.07it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 24.06it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 23.96it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.89it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 23.98it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:06<00:03, 24.14it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 24.26it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 24.33it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 24.39it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:02, 24.35it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 24.36it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 24.35it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 24.36it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:07<00:02, 24.42it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 24.34it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 24.42it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 24.44it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 24.13it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 24.26it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 24.28it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 24.31it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:08<00:01, 24.36it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 24.38it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 24.43it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 24.46it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 24.44it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 24.43it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 24.35it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:09<00:00, 24.37it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:09<00:00, 24.37it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 24.34it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 24.36it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 24.38it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 24.37it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  98%|█████████▊| 251/256 [00:00<00:00, 2506.65it/s][A
+                                                                                [AEvaluating SVGs:   4%|▍         | 1/25 [00:13<05:12, 13.04s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  36%|███▋      | 93/256 [00:00<00:00, 918.37it/s][A
+Counting slivers:  72%|███████▏  | 185/256 [00:00<00:00, 898.69it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.32it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.85it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.99it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 24.03it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 24.05it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 23.98it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 23.98it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.02it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.02it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.95it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:10, 21.87it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 22.39it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 22.83it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.10it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 23.33it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.50it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.61it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.64it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.64it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.47it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.55it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 23.64it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:08, 23.07it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.95it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.86it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.83it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.78it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.77it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.67it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.70it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.72it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 22.70it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 22.70it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.69it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.61it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 22.60it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.65it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 22.68it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.74it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:06, 22.62it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.72it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.01it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.17it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.25it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.40it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.44it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:04, 23.51it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.51it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.48it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.49it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.55it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.61it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.59it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 23.60it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 23.62it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.17it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.02it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.83it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.79it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 22.79it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 22.78it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.67it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 22.70it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.67it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 22.64it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.68it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 22.66it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 22.66it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 22.70it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 22.70it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.71it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 22.69it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 22.71it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 22.64it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 22.69it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 22.69it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 22.71it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 22.68it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 22.58it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 22.35it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.46it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.51it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 22.38it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 22.41it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 22.46it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  76%|███████▌  | 194/256 [00:00<00:00, 1932.03it/s][A
+                                                                                [AEvaluating SVGs:   8%|▊         | 2/25 [00:25<04:50, 12.62s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  41%|████      | 105/256 [00:00<00:00, 1020.64it/s][A
+Counting slivers:  81%|████████▏ | 208/256 [00:00<00:00, 793.94it/s] [A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:11, 22.97it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 22.98it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 22.95it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 22.96it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 22.79it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 22.73it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 22.62it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:10, 22.66it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:10, 22.66it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 22.66it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:10, 22.21it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 22.01it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 22.10it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 22.18it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:02<00:09, 22.26it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 22.39it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:09, 22.46it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:09, 22.40it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.41it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.45it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.30it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.32it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:03<00:08, 22.28it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.31it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:08, 22.33it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.28it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.29it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.34it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.36it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:04<00:07, 22.38it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.42it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:09, 17.06it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:08, 18.36it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:07, 19.50it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:07, 20.21it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:07, 20.58it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:05<00:06, 20.93it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:05<00:06, 21.15it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 21.36it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:06, 21.44it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:06, 21.64it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 21.73it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 21.77it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:06<00:05, 21.83it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:06<00:05, 21.88it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 21.87it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 21.90it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:05, 21.88it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 21.81it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 21.69it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:07<00:04, 21.77it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:07<00:04, 21.86it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:07<00:04, 21.89it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:04, 21.90it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:04, 21.90it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:04, 21.88it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 21.90it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 21.99it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:08<00:03, 21.98it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:08<00:03, 21.92it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:08<00:03, 21.98it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.01it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:03, 22.01it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 21.97it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 21.84it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:09<00:02, 21.86it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:09<00:02, 21.84it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:09<00:02, 21.83it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:09<00:02, 21.88it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 21.90it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 21.88it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 21.85it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:10<00:01, 21.83it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:10<00:01, 21.87it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:10<00:01, 21.90it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:10<00:01, 21.90it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 21.89it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:01, 21.82it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 21.81it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 21.84it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:11<00:00, 21.89it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:11<00:00, 21.92it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:11<00:00, 21.88it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:11<00:00, 21.83it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 21.88it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  68%|██████▊   | 173/256 [00:00<00:00, 1661.11it/s][A
+                                                                                [AEvaluating SVGs:  12%|█▏        | 3/25 [00:38<04:40, 12.75s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  62%|██████▏   | 159/256 [00:00<00:00, 1586.06it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.66it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.76it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.60it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.46it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.37it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.34it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.37it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.35it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.36it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.10it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.13it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.14it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.14it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.16it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 23.22it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.13it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.16it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.17it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.18it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.20it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.21it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 23.28it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:08, 23.29it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:07, 23.26it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.23it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.22it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.25it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.22it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.20it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.20it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 23.07it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 23.06it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.13it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.13it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.22it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.21it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.24it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.24it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:05, 23.27it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.23it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.20it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.20it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.23it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.23it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.25it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.23it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 22.92it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.01it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.04it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.05it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.10it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.09it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 22.82it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 22.80it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 22.84it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.84it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.86it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.92it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.01it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.05it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.08it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.77it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 22.85it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.90it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.00it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.98it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.02it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.04it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.06it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:01, 23.01it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.96it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.01it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.06it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.09it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.09it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.06it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.03it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 23.00it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.00it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.07it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.83it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.88it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 22.96it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 22.97it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 23.04it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  87%|████████▋ | 222/256 [00:00<00:00, 2218.88it/s][A
+                                                                                [AEvaluating SVGs:  16%|█▌        | 4/25 [00:50<04:22, 12.51s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  42%|████▏     | 108/256 [00:00<00:00, 823.99it/s][A
+Counting slivers:  75%|███████▍  | 191/256 [00:00<00:00, 694.73it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 23.63it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.40it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.33it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.36it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.33it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.32it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.35it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:10, 23.16it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.18it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.07it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.05it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.08it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.10it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.01it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 22.80it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 22.74it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:09, 22.74it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 22.72it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.67it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.64it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.67it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.66it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:03<00:08, 22.60it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.53it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:08, 22.53it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.50it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.55it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.42it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.43it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.47it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.51it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 22.51it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 22.47it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.31it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.37it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 22.49it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.57it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:05<00:06, 22.61it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.66it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:06, 22.58it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.58it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.63it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.63it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.64it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.60it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 22.54it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 22.34it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 22.41it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 22.39it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 22.42it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 22.33it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 22.13it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:07<00:04, 22.26it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:04, 22.35it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:04, 22.50it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.52it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.58it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.44it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.53it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 22.66it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:08<00:03, 22.64it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.66it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 22.68it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.73it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 22.71it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.68it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 22.68it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:09<00:02, 22.71it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:09<00:02, 22.72it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 22.76it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.75it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 22.71it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 22.70it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 22.67it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:10<00:01, 22.58it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:10<00:01, 19.27it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 20.17it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:01, 20.74it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 21.24it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 21.63it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 21.91it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.17it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:11<00:00, 22.33it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:11<00:00, 22.37it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 22.48it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  64%|██████▎   | 163/256 [00:00<00:00, 1572.58it/s][A
+                                                                                [AEvaluating SVGs:  20%|██        | 5/25 [01:03<04:11, 12.56s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  49%|████▉     | 126/256 [00:00<00:00, 1251.42it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.79it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.78it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.64it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 24.64it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.64it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.61it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.57it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.43it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.42it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.18it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 24.26it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 24.06it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 24.11it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.06it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 24.20it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 24.28it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 24.34it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.37it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 24.44it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 24.48it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 24.47it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 24.42it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.39it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 24.45it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 24.41it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 24.42it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 24.23it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.83it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.64it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.54it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.47it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 23.49it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.57it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.44it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.55it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.67it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.61it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.61it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.64it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 23.71it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.67it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.69it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.67it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.63it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.51it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.56it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.51it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.60it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.60it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.54it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.49it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.37it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.39it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 23.41it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.43it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.44it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.53it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.29it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.38it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.44it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.45it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 23.55it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 23.58it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.67it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.56it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.49it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.48it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.55it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.48it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.45it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 23.47it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.53it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.57it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.59it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.57it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.56it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.56it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 23.56it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 23.52it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.59it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.53it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.58it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.59it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.57it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.39it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  95%|█████████▌| 244/256 [00:00<00:00, 2421.47it/s][A
+                                                                                [AEvaluating SVGs:  24%|██▍       | 6/25 [01:14<03:53, 12.31s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  65%|██████▌   | 167/256 [00:00<00:00, 1654.13it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 23.49it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.33it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.24it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.24it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.28it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.27it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.35it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.33it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.38it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.32it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.22it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.27it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.32it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.38it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 23.36it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.35it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.40it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.45it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.53it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.53it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.51it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 23.52it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 23.52it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:07, 23.49it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.98it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.93it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.07it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.13it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.20it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.30it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:07, 23.29it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 23.19it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.27it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.25it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.33it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.43it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.38it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.22it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 23.11it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.28it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.38it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.37it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.37it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.38it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.44it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.47it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:04, 23.53it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.54it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.51it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.46it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.48it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.53it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.30it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 23.18it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 23.24it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.27it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.33it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.36it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.35it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.19it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.26it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:03, 23.24it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 23.33it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.35it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.32it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.33it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.42it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.49it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.41it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.32it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 23.34it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.37it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.40it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.44it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.34it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.36it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.39it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 23.38it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.37it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.43it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.47it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.45it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.48it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.51it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.39it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  28%|██▊       | 7/25 [01:26<03:39, 12.18s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  20%|██        | 52/256 [00:00<00:00, 488.49it/s][A
+Counting slivers:  54%|█████▍    | 139/256 [00:00<00:00, 693.24it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:09, 25.38it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.60it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.43it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 24.41it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.38it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.34it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.21it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.18it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.24it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.30it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 24.32it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 24.30it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 24.29it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.15it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 24.16it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 24.13it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 24.10it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.17it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 24.17it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 24.03it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.92it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 23.96it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.00it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 23.97it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.89it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.84it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.87it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.75it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.77it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.68it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.89it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 24.09it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 24.25it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 24.31it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 24.35it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 24.38it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:05, 24.38it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 24.42it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 24.20it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 24.29it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 24.37it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.97it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 24.01it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 24.11it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 24.18it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 24.08it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 24.07it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 24.02it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 24.07it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 24.12it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 24.36it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 24.18it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:03, 24.57it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 24.96it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 25.15it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 25.31it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 25.41it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 25.53it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 25.62it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:02, 25.53it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:02, 25.46it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 25.04it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 24.66it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 24.87it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:07<00:02, 25.11it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 25.27it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 25.33it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 25.45it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:01, 25.29it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 25.21it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 25.12it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 24.74it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:08<00:01, 24.46it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 24.34it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 24.22it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 24.11it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 24.02it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 24.12it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 24.10it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:09<00:00, 23.83it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:09<00:00, 23.96it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.96it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 24.04it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 24.02it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 24.10it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  88%|████████▊ | 226/256 [00:00<00:00, 2256.74it/s][A
+                                                                                [AEvaluating SVGs:  32%|███▏      | 8/25 [01:38<03:24, 12.02s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  43%|████▎     | 110/256 [00:00<00:00, 1099.85it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.73it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.45it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.24it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 24.32it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.42it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.51it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.37it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.32it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.41it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.54it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 24.75it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:08, 24.90it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 25.10it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 25.21it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 24.69it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 24.51it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 24.40it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.35it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 24.21it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 24.04it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 24.02it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 23.78it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 23.92it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 24.12it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.53it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.44it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.75it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 24.03it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 24.12it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 24.24it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 24.32it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 24.36it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 24.31it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 24.34it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 24.41it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 24.44it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:05, 24.46it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 24.56it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 24.58it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 24.62it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 24.41it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 24.37it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 24.43it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 24.58it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:04, 24.57it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 24.58it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 24.61it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 24.60it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 24.51it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 24.60it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 24.58it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 24.59it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:03, 24.52it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 24.51it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 24.56it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 24.39it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 24.39it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 24.47it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 24.54it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 24.53it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:02, 24.57it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 24.65it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 24.60it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 24.52it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:07<00:02, 24.39it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 24.36it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 24.39it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 24.47it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 24.38it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 24.37it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 24.47it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 24.43it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:08<00:01, 24.44it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 24.48it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 24.51it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 24.42it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 24.12it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 24.14it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 24.20it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:09<00:00, 24.31it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:09<00:00, 24.30it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 24.36it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 24.40it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 24.35it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 24.32it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  36%|███▌      | 9/25 [01:50<03:10, 11.90s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  72%|███████▏  | 185/256 [00:00<00:00, 1842.49it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.86it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:09, 25.22it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:09, 25.30it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 25.42it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 25.43it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 25.45it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 25.48it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 25.06it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.89it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.47it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 24.48it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:08, 24.55it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 24.56it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.62it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 25.13it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 25.54it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:07, 25.89it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:07, 26.10it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:07, 26.26it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:07, 26.32it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 26.29it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 26.19it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 26.13it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 25.98it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:02<00:06, 25.91it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:06, 25.87it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:06, 25.97it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:06, 26.12it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:06, 26.10it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 25.93it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 25.83it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 25.73it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:03<00:06, 25.72it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:03<00:05, 25.70it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:05, 25.58it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:05, 25.59it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:05, 25.64it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 25.71it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 25.80it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 25.92it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:04<00:05, 25.88it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:04<00:05, 25.90it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:04, 25.89it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:04, 25.91it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:04, 25.90it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 25.23it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 25.17it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 25.11it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:05<00:04, 25.03it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:05<00:04, 25.01it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:05<00:04, 25.06it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 24.90it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:03, 24.86it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 24.76it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 24.64it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 24.70it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:06<00:03, 24.72it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:06<00:03, 24.69it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:06<00:03, 24.51it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 24.61it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:02, 24.61it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 24.58it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 24.54it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 24.64it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:07<00:02, 24.67it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:07<00:02, 24.72it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:07<00:02, 24.75it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 24.81it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:01, 24.70it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 24.52it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 24.63it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 24.73it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:08<00:01, 24.68it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:08<00:01, 24.70it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:08<00:01, 24.73it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 24.75it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 24.75it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 24.83it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 24.72it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:09<00:00, 24.76it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:09<00:00, 24.77it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:09<00:00, 24.79it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:09<00:00, 24.70it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 24.73it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 24.77it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  40%|████      | 10/25 [02:01<02:54, 11.63s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  62%|██████▎   | 160/256 [00:00<00:00, 1586.78it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:09, 25.38it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.88it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:09, 25.04it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 24.97it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.80it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.46it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.67it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.89it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.97it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 25.03it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:08, 25.13it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:08, 25.15it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 25.05it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.87it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 25.05it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 25.13it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 25.19it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.88it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:07, 24.94it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:07, 25.02it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 25.07it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 25.15it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.98it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 24.78it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 24.69it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 24.68it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 24.08it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.92it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.81it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.61it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.39it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 23.37it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.46it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.61it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.53it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.59it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.67it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.66it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.64it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 23.65it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.67it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.63it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.66it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.72it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.79it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 23.69it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.75it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 23.77it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.65it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.68it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.60it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.50it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.48it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 23.49it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.52it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 23.49it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.38it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.52it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.50it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.58it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.60it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 23.62it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 23.65it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 23.63it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.58it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.47it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.32it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.44it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.36it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.41it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 23.47it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 23.50it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.41it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.53it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.44it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.53it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.54it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 23.58it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 23.49it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.44it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.41it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.45it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.36it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.34it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.40it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  44%|████▍     | 11/25 [02:13<02:43, 11.71s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  36%|███▌      | 92/256 [00:00<00:00, 919.24it/s][A
+Counting slivers:  72%|███████▏  | 184/256 [00:00<00:00, 742.22it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.03it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.92it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.94it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.98it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 24.02it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.05it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.01it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.81it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.48it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.43it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.08it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 22.98it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 22.80it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 22.77it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 22.76it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 22.90it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 22.93it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 22.92it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.77it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.81it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.76it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.80it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:08, 22.80it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.59it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.64it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.71it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.74it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.79it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.75it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.77it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.77it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 22.87it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 22.79it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.83it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.80it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 22.86it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.85it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 22.93it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.94it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 22.94it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.92it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.83it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.87it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.85it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.89it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 22.94it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 22.90it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 22.79it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 22.83it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 22.84it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.04it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.36it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.56it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:03, 23.67it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 23.79it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.90it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.97it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 24.00it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 24.04it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 24.05it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.59it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:02, 23.50it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 23.09it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.04it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.00it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.87it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 22.68it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 22.69it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 22.70it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 22.74it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.80it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 22.86it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 22.78it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 22.88it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 22.94it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.00it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 23.04it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 23.10it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.02it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.06it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.00it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.03it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 22.98it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.05it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 23.14it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  70%|██████▉   | 179/256 [00:00<00:00, 1789.49it/s][A
+                                                                                [AEvaluating SVGs:  48%|████▊     | 12/25 [02:25<02:34, 11.85s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  25%|██▌       | 65/256 [00:00<00:00, 631.18it/s][A
+Counting slivers:  53%|█████▎    | 135/256 [00:00<00:00, 670.89it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:09, 25.60it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:09, 25.32it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:09, 25.06it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 25.01it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.96it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 25.00it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.98it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.95it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.89it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.98it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:08, 24.83it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:08, 24.80it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 24.86it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.35it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 23.94it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 23.90it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.87it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.93it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.80it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.82it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.72it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 23.78it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 23.88it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 23.88it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.82it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.85it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.85it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.86it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.67it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.65it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.69it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 23.72it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.77it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.66it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.56it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.68it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.69it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 23.74it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.73it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 23.80it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.86it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.77it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.83it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.74it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.77it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 23.82it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.82it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 23.80it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.63it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.63it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.68it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.74it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.74it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 23.78it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.79it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 23.82it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.83it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.78it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.58it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.63it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.68it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 23.63it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 23.65it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.66it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.64it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.70it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.73it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.80it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.81it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.70it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 23.74it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.81it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.90it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.86it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.57it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.74it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.87it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 23.94it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 24.04it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 24.12it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 24.13it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 24.06it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.74it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.85it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.77it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  67%|██████▋   | 171/256 [00:00<00:00, 1708.06it/s][A
+                                                                                [AEvaluating SVGs:  52%|█████▏    | 13/25 [02:37<02:23, 11.94s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  43%|████▎     | 111/256 [00:00<00:00, 1093.72it/s][A
+Counting slivers:  86%|████████▋ | 221/256 [00:00<00:00, 783.81it/s] [A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 23.75it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.68it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.61it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.66it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.70it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.70it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 23.67it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.66it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.68it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.66it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.71it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.57it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.56it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.54it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 23.54it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.58it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.60it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.62it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.54it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.57it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.57it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 23.61it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 23.66it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:07, 23.58it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.26it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.04it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.88it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.78it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.83it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.70it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:07, 22.74it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 22.84it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 22.92it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.92it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.93it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.01it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.99it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.02it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 23.08it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.06it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.88it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.81it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.73it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.84it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.94it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 22.97it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:04, 23.03it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.03it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.07it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.01it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.07it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.06it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.05it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 23.08it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 22.97it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.92it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.80it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.74it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.86it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 22.80it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 22.85it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.72it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 22.79it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.92it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.00it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.09it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.07it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.08it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.09it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:01, 23.14it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 23.12it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.15it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.12it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.06it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 22.97it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 22.95it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 22.96it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 22.98it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 22.95it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 22.88it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.90it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.78it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 22.82it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 22.85it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 22.78it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  75%|███████▌  | 193/256 [00:00<00:00, 1927.92it/s][A
+                                                                                [AEvaluating SVGs:  56%|█████▌    | 14/25 [02:49<02:12, 12.04s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  77%|███████▋  | 198/256 [00:00<00:00, 1976.53it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:09, 25.34it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:09, 25.42it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:09, 25.40it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 25.77it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 25.25it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 25.07it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.92it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.82it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.76it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.80it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:08, 24.86it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:08, 24.82it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 24.75it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.59it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 24.54it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 24.77it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 24.87it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.86it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 24.63it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:07, 24.72it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 24.81it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 24.73it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.61it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 24.57it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 24.63it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 24.78it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 24.83it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:06, 24.73it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:06, 24.86it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 24.89it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 24.94it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 24.93it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:03<00:06, 24.93it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 24.98it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 25.05it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:05, 25.03it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:05, 25.02it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 25.08it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 25.11it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 25.09it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:04<00:05, 25.04it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 25.11it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 25.03it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:04, 24.91it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:04, 24.99it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 24.94it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 24.98it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 25.03it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:05<00:04, 25.01it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 24.96it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 24.97it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 24.89it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:03, 24.80it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 24.68it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 24.16it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 24.31it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:06<00:03, 24.49it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 24.49it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 24.71it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 24.86it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:02, 24.97it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 25.05it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 25.06it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 25.11it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:07<00:02, 25.13it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:07<00:02, 25.11it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 25.19it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 25.13it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:01, 25.11it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 25.15it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 25.10it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 25.09it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:08<00:01, 25.15it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:08<00:01, 25.19it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 24.99it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 25.04it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 24.98it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 25.02it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 25.04it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:09<00:00, 25.03it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:09<00:00, 24.91it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:09<00:00, 24.64it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:09<00:00, 24.74it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 24.90it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 24.93it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  60%|██████    | 15/25 [03:00<01:57, 11.79s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  62%|██████▎   | 160/256 [00:00<00:00, 1551.05it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.38it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.00it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.91it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.71it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.74it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.75it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 23.72it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.71it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.80it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.46it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.22it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.08it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.06it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 22.94it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 22.96it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 22.82it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:09, 22.71it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 22.80it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.82it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.82it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.85it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.70it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:08, 22.83it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.83it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.79it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.83it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.72it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.48it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.61it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.69it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.72it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 22.74it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 22.77it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.76it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.75it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 22.67it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.65it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 22.68it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.66it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:06, 22.66it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.53it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.54it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.58it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.56it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.58it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 22.54it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 22.56it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 22.59it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 22.60it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 22.48it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 22.52it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 22.57it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 22.65it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:04, 22.62it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:04, 22.43it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.49it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.52it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.54it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.43it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 22.51it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:08<00:03, 22.53it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.55it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 22.53it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.54it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 22.52it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.51it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 22.55it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 22.63it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:09<00:02, 22.64it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 22.63it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.74it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 22.78it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 22.82it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 22.78it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 22.84it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:10<00:01, 22.87it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 22.83it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 22.76it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 22.74it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 22.76it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.83it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.81it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 22.84it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:11<00:00, 22.75it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 22.76it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  64%|██████▍   | 16/25 [03:13<01:47, 11.92s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  51%|█████     | 131/256 [00:00<00:00, 1110.68it/s][A
+Counting slivers:  95%|█████████▍| 243/256 [00:00<00:00, 716.79it/s] [A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.76it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.42it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.46it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 24.16it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.90it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.50it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.50it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.50it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.44it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.35it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.35it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.29it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.30it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.37it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 23.33it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.37it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.41it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.45it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.56it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:10, 18.95it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:09, 20.06it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:09, 20.84it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:03<00:08, 21.30it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 21.75it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:08, 22.12it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.30it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.58it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.76it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.89it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.03it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 23.07it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 23.15it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.15it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.05it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.05it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.09it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.06it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.07it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.96it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 22.78it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.79it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.74it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.85it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.91it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.83it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 23.16it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:04, 23.84it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 24.48it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 24.94it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 25.24it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 25.59it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:03, 25.54it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:03, 25.74it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 25.93it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 24.93it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 24.34it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.82it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.61it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.52it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.45it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.35it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:02, 23.36it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 23.34it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.27it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.19it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.19it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.21it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.27it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.27it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:01, 23.24it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 23.25it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.27it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.12it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.02it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.02it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.05it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.19it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 23.19it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.19it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.06it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.99it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.00it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.05it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.11it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.09it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  71%|███████▏  | 183/256 [00:00<00:00, 1828.65it/s][A
+                                                                                [AEvaluating SVGs:  68%|██████▊   | 17/25 [03:25<01:36, 12.01s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  36%|███▌      | 91/256 [00:00<00:00, 795.56it/s][A
+Counting slivers:  90%|█████████ | 231/256 [00:00<00:00, 1127.40it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:09, 25.42it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.97it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.35it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 24.13it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 24.06it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.02it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 23.92it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.15it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.22it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.28it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 24.32it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 24.42it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:08, 24.40it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 24.46it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 24.46it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 24.53it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 24.50it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.51it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 24.56it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:07, 24.52it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 24.46it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 24.49it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.27it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 24.30it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 24.34it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 24.30it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 24.34it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 24.35it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:06, 24.32it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 24.32it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 24.38it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 24.21it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 24.17it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 24.17it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 24.05it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 24.12it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 24.02it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:05, 24.13it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 24.27it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:04<00:05, 24.25it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 24.23it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 24.28it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 24.37it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 24.38it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:04, 24.42it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 24.29it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 24.32it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:05<00:04, 24.33it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 24.29it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 24.36it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 24.36it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 24.38it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:03, 24.44it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 24.30it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 24.24it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:06<00:03, 24.18it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 24.17it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 24.26it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 24.21it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 24.27it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 24.22it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 24.31it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 24.28it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:07<00:02, 24.33it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 24.33it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 24.26it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 24.26it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 24.15it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 24.20it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 24.26it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 24.29it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:08<00:01, 24.27it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 24.30it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 24.28it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 24.25it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 24.34it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 24.16it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 24.20it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:09<00:00, 24.24it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:09<00:00, 24.27it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 24.22it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 24.13it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 24.12it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 24.10it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 24.14it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  98%|█████████▊| 252/256 [00:00<00:00, 2514.82it/s][A
+                                                                                [AEvaluating SVGs:  72%|███████▏  | 18/25 [03:37<01:23, 11.98s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  25%|██▍       | 63/256 [00:00<00:00, 629.34it/s][A
+Counting slivers:  59%|█████▉    | 151/256 [00:00<00:00, 767.00it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 23.17it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.17it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.23it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.28it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.23it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.25it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.20it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:10, 23.20it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.10it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.08it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.00it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 22.98it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 22.94it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 22.95it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 22.94it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 22.73it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:09, 22.67it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 22.61it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.59it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.52it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.41it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.29it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:03<00:08, 22.35it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.38it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.68it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.90it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.94it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.90it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.04it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.12it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 21.01it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 21.61it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:07, 22.11it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.44it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.67it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 22.74it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.87it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:05<00:06, 22.85it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.77it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:06, 22.53it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.50it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.33it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.29it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.31it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.28it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 22.30it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 22.21it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:05, 22.17it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 22.21it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 22.17it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 22.20it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 22.10it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:07<00:04, 22.16it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:04, 22.21it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:04, 22.21it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.09it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.12it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.07it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.14it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 22.13it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:08<00:03, 22.09it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.32it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:03, 22.22it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.31it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 22.40it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.44it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 22.50it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:09<00:02, 22.42it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:09<00:02, 22.32it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 22.14it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.13it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 22.10it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 22.16it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 22.13it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:10<00:01, 22.32it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:10<00:01, 22.42it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 22.48it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 22.55it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 22.54it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 22.51it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.52it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.34it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:11<00:00, 22.49it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:11<00:00, 22.49it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 22.23it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  82%|████████▏ | 210/256 [00:00<00:00, 2098.04it/s][A
+                                                                                [AEvaluating SVGs:  76%|███████▌  | 19/25 [03:49<01:12, 12.15s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  48%|████▊     | 124/256 [00:00<00:00, 1233.43it/s][A
+Counting slivers:  97%|█████████▋| 248/256 [00:00<00:00, 912.34it/s] [A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.25it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.85it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.01it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.79it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.88it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 23.86it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 23.85it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.78it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.84it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.83it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.67it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.70it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.73it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.75it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 23.67it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.55it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.63it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.61it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.58it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.41it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.34it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 23.24it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:08, 23.20it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:07, 23.11it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.11it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.12it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.99it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.97it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.00it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.96it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:07, 23.01it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 22.84it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.08it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.32it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.52it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.73it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.82it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.58it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.64it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.69it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.74it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.81it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.76it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.81it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.94it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 23.66it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.48it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.41it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.35it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.37it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.19it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.04it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 21.21it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 21.73it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:04, 22.16it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.33it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.52it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.73it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.86it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.01it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.09it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:03, 23.12it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 23.12it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.15it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.20it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.22it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.24it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.25it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.26it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:01, 23.29it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 23.32it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.30it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.16it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.01it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.04it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.08it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.03it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 23.06it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.07it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 22.96it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.98it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.93it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 22.86it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 22.92it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.05it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  78%|███████▊  | 200/256 [00:00<00:00, 1988.55it/s][A
+                                                                                [AEvaluating SVGs:  80%|████████  | 20/25 [04:01<01:00, 12.17s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  37%|███▋      | 95/256 [00:00<00:00, 911.18it/s][A
+                                                                   [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 23.45it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.64it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.59it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.52it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.55it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.52it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.50it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:09, 23.55it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.60it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.72it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.57it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.65it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.63it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 23.65it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 23.65it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:08, 23.62it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.67it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.70it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.73it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.82it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.63it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 23.55it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 23.55it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:07, 23.57it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.58it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.77it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.81it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.79it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.73it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 23.75it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.74it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 23.69it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.72it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.53it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.48it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.52it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.45it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.48it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.55it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.65it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.34it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.39it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.38it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.54it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.61it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:04, 23.75it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.80it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.59it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.64it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.70it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.80it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.69it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.70it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 23.72it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.57it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.68it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.70it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.73it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.70it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.75it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.87it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 23.81it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 23.79it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.87it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.86it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.86it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.85it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.74it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.76it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.68it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 23.66it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.70it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.79it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.83it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.86it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.92it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.87it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 23.86it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.83it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.61it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.57it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.51it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.40it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.32it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.38it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  97%|█████████▋| 248/256 [00:00<00:00, 2474.97it/s][A
+                                                                                [AEvaluating SVGs:  84%|████████▍ | 21/25 [04:13<00:48, 12.11s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  60%|█████▉    | 153/256 [00:00<00:00, 1492.38it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.28it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.11it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.30it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.26it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.20it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 23.14it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 23.16it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:10, 23.15it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.10it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 23.06it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.00it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 22.97it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 22.98it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 22.97it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 23.01it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 23.04it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.01it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 22.97it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.95it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.97it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.89it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.93it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:08, 22.89it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.95it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.95it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.91it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.88it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.92it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.94it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.93it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.86it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 23.00it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.14it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.14it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.19it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.24it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.09it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 22.82it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.86it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 22.90it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.99it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.12it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.20it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.25it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.24it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.27it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:04, 23.27it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 22.99it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 22.75it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 22.96it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.06it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.13it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.24it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:04, 23.31it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:03, 23.29it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.27it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.15it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.11it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.19it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.13it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.02it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.93it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 23.01it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.04it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 22.91it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.02it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.05it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.10it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.08it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:01, 23.06it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 23.16it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.12it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.15it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.14it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.22it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.12it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 23.09it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 23.19it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.26it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.29it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.27it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.28it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.27it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.31it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 23.31it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  82%|████████▏ | 210/256 [00:00<00:00, 2083.10it/s][A
+                                                                                [AEvaluating SVGs:  88%|████████▊ | 22/25 [04:26<00:36, 12.13s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  32%|███▏      | 83/256 [00:00<00:00, 735.74it/s][A
+Counting slivers:  61%|██████▏   | 157/256 [00:00<00:00, 646.04it/s][A
+                                                                    [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 23.32it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 23.32it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 23.15it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:10, 23.01it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:10, 23.02it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:10, 22.98it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:10, 22.81it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:01<00:10, 22.62it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:10, 22.52it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:10, 22.43it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 22.53it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 22.55it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 22.55it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:09, 22.53it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:09, 22.59it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:02<00:09, 22.59it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:09, 22.58it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 22.56it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 22.58it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 22.54it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 22.58it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:08, 22.63it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:03<00:08, 22.66it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:08, 22.70it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 22.76it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 22.78it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 22.84it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 22.80it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 22.70it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 22.65it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:04<00:07, 22.64it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:07, 22.67it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 22.67it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 22.68it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 22.72it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 22.71it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 22.68it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:05<00:06, 22.58it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:05<00:06, 22.53it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:06, 22.64it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 22.64it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 22.56it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 22.55it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 22.54it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 22.57it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:06<00:05, 22.60it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:06<00:05, 22.62it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 22.66it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 22.68it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 22.66it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 22.68it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 22.64it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:07<00:04, 22.65it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:07<00:04, 22.66it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:07<00:04, 22.67it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 22.62it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 22.57it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 22.59it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 22.70it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 22.71it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:08<00:03, 22.73it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:08<00:03, 22.74it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:08<00:02, 22.63it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 22.54it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 22.50it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 22.51it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 22.49it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:09<00:02, 22.51it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:09<00:02, 22.52it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:09<00:02, 22.44it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:09<00:01, 22.44it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 22.49it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 22.55it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 22.52it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 22.58it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:10<00:01, 22.47it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:10<00:01, 22.40it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:10<00:00, 22.44it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 22.41it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 22.46it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 22.48it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 22.49it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:11<00:00, 22.48it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:11<00:00, 22.48it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:11<00:00, 22.46it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting self-intersections:  64%|██████▍   | 165/256 [00:00<00:00, 1635.26it/s][A
+                                                                                [AEvaluating SVGs:  92%|█████████▏| 23/25 [04:38<00:24, 12.20s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  34%|███▎      | 86/256 [00:00<00:00, 858.97it/s][A
+                                                                   [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 25.18it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.81it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.66it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 24.69it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.87it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.45it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.22it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.04it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 23.89it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.05it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 23.88it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.82it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.80it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 23.89it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 23.83it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 23.84it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.84it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 23.82it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 23.71it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 23.71it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:08, 23.75it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 23.78it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 23.80it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:03<00:07, 23.80it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 23.66it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 23.61it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.64it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.69it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 23.68it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:07, 23.68it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.44it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:04<00:06, 23.63it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.68it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.69it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.71it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.65it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.62it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.61it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.65it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.64it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.63it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.54it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.48it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.55it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.42it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.51it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.42it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 23.49it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.38it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.47it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.53it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.58it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.65it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:03, 23.68it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.56it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.61it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.68it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.64it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.61it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.47it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.45it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 23.50it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 23.54it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.57it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.55it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.54it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.59it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.62it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.63it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.61it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 23.59it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.61it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.61it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.47it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.35it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.40it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.51it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 23.48it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.49it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.33it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.37it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.37it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.15it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.18it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.33it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs:  96%|█████████▌| 24/25 [04:50<00:12, 12.12s/it]
+Counting slivers:   0%|          | 0/256 [00:00<?, ?it/s][A
+Counting slivers:  43%|████▎     | 110/256 [00:00<00:00, 1082.92it/s][A
+                                                                     [A
+Finding redundant paths:   0%|          | 0/256 [00:00<?, ?it/s][A
+Finding redundant paths:   1%|          | 3/256 [00:00<00:10, 24.88it/s][A
+Finding redundant paths:   2%|▏         | 6/256 [00:00<00:10, 24.57it/s][A
+Finding redundant paths:   4%|▎         | 9/256 [00:00<00:10, 24.53it/s][A
+Finding redundant paths:   5%|▍         | 12/256 [00:00<00:09, 24.50it/s][A
+Finding redundant paths:   6%|▌         | 15/256 [00:00<00:09, 24.58it/s][A
+Finding redundant paths:   7%|▋         | 18/256 [00:00<00:09, 24.48it/s][A
+Finding redundant paths:   8%|▊         | 21/256 [00:00<00:09, 24.23it/s][A
+Finding redundant paths:   9%|▉         | 24/256 [00:00<00:09, 24.25it/s][A
+Finding redundant paths:  11%|█         | 27/256 [00:01<00:09, 24.30it/s][A
+Finding redundant paths:  12%|█▏        | 30/256 [00:01<00:09, 24.29it/s][A
+Finding redundant paths:  13%|█▎        | 33/256 [00:01<00:09, 24.14it/s][A
+Finding redundant paths:  14%|█▍        | 36/256 [00:01<00:09, 23.97it/s][A
+Finding redundant paths:  15%|█▌        | 39/256 [00:01<00:09, 23.99it/s][A
+Finding redundant paths:  16%|█▋        | 42/256 [00:01<00:08, 23.98it/s][A
+Finding redundant paths:  18%|█▊        | 45/256 [00:01<00:08, 23.72it/s][A
+Finding redundant paths:  19%|█▉        | 48/256 [00:01<00:08, 23.77it/s][A
+Finding redundant paths:  20%|█▉        | 51/256 [00:02<00:08, 23.91it/s][A
+Finding redundant paths:  21%|██        | 54/256 [00:02<00:08, 24.07it/s][A
+Finding redundant paths:  22%|██▏       | 57/256 [00:02<00:08, 24.17it/s][A
+Finding redundant paths:  23%|██▎       | 60/256 [00:02<00:08, 24.25it/s][A
+Finding redundant paths:  25%|██▍       | 63/256 [00:02<00:07, 24.27it/s][A
+Finding redundant paths:  26%|██▌       | 66/256 [00:02<00:07, 24.29it/s][A
+Finding redundant paths:  27%|██▋       | 69/256 [00:02<00:07, 24.33it/s][A
+Finding redundant paths:  28%|██▊       | 72/256 [00:02<00:07, 24.40it/s][A
+Finding redundant paths:  29%|██▉       | 75/256 [00:03<00:07, 24.45it/s][A
+Finding redundant paths:  30%|███       | 78/256 [00:03<00:07, 24.26it/s][A
+Finding redundant paths:  32%|███▏      | 81/256 [00:03<00:07, 23.97it/s][A
+Finding redundant paths:  33%|███▎      | 84/256 [00:03<00:07, 23.77it/s][A
+Finding redundant paths:  34%|███▍      | 87/256 [00:03<00:07, 24.05it/s][A
+Finding redundant paths:  35%|███▌      | 90/256 [00:03<00:06, 23.91it/s][A
+Finding redundant paths:  36%|███▋      | 93/256 [00:03<00:06, 23.64it/s][A
+Finding redundant paths:  38%|███▊      | 96/256 [00:03<00:06, 23.44it/s][A
+Finding redundant paths:  39%|███▊      | 99/256 [00:04<00:06, 23.42it/s][A
+Finding redundant paths:  40%|███▉      | 102/256 [00:04<00:06, 23.47it/s][A
+Finding redundant paths:  41%|████      | 105/256 [00:04<00:06, 23.52it/s][A
+Finding redundant paths:  42%|████▏     | 108/256 [00:04<00:06, 23.55it/s][A
+Finding redundant paths:  43%|████▎     | 111/256 [00:04<00:06, 23.49it/s][A
+Finding redundant paths:  45%|████▍     | 114/256 [00:04<00:06, 23.34it/s][A
+Finding redundant paths:  46%|████▌     | 117/256 [00:04<00:05, 23.39it/s][A
+Finding redundant paths:  47%|████▋     | 120/256 [00:05<00:05, 23.43it/s][A
+Finding redundant paths:  48%|████▊     | 123/256 [00:05<00:05, 23.44it/s][A
+Finding redundant paths:  49%|████▉     | 126/256 [00:05<00:05, 23.44it/s][A
+Finding redundant paths:  50%|█████     | 129/256 [00:05<00:05, 23.42it/s][A
+Finding redundant paths:  52%|█████▏    | 132/256 [00:05<00:05, 23.35it/s][A
+Finding redundant paths:  53%|█████▎    | 135/256 [00:05<00:05, 23.39it/s][A
+Finding redundant paths:  54%|█████▍    | 138/256 [00:05<00:05, 23.33it/s][A
+Finding redundant paths:  55%|█████▌    | 141/256 [00:05<00:04, 23.35it/s][A
+Finding redundant paths:  56%|█████▋    | 144/256 [00:06<00:04, 22.95it/s][A
+Finding redundant paths:  57%|█████▋    | 147/256 [00:06<00:04, 23.02it/s][A
+Finding redundant paths:  59%|█████▊    | 150/256 [00:06<00:04, 23.15it/s][A
+Finding redundant paths:  60%|█████▉    | 153/256 [00:06<00:04, 23.21it/s][A
+Finding redundant paths:  61%|██████    | 156/256 [00:06<00:04, 23.30it/s][A
+Finding redundant paths:  62%|██████▏   | 159/256 [00:06<00:04, 23.31it/s][A
+Finding redundant paths:  63%|██████▎   | 162/256 [00:06<00:04, 23.27it/s][A
+Finding redundant paths:  64%|██████▍   | 165/256 [00:06<00:03, 23.35it/s][A
+Finding redundant paths:  66%|██████▌   | 168/256 [00:07<00:03, 23.41it/s][A
+Finding redundant paths:  67%|██████▋   | 171/256 [00:07<00:03, 23.48it/s][A
+Finding redundant paths:  68%|██████▊   | 174/256 [00:07<00:03, 23.45it/s][A
+Finding redundant paths:  69%|██████▉   | 177/256 [00:07<00:03, 23.48it/s][A
+Finding redundant paths:  70%|███████   | 180/256 [00:07<00:03, 23.48it/s][A
+Finding redundant paths:  71%|███████▏  | 183/256 [00:07<00:03, 23.56it/s][A
+Finding redundant paths:  73%|███████▎  | 186/256 [00:07<00:02, 23.60it/s][A
+Finding redundant paths:  74%|███████▍  | 189/256 [00:07<00:02, 23.37it/s][A
+Finding redundant paths:  75%|███████▌  | 192/256 [00:08<00:02, 23.22it/s][A
+Finding redundant paths:  76%|███████▌  | 195/256 [00:08<00:02, 23.23it/s][A
+Finding redundant paths:  77%|███████▋  | 198/256 [00:08<00:02, 23.29it/s][A
+Finding redundant paths:  79%|███████▊  | 201/256 [00:08<00:02, 23.37it/s][A
+Finding redundant paths:  80%|███████▉  | 204/256 [00:08<00:02, 23.42it/s][A
+Finding redundant paths:  81%|████████  | 207/256 [00:08<00:02, 23.44it/s][A
+Finding redundant paths:  82%|████████▏ | 210/256 [00:08<00:01, 23.35it/s][A
+Finding redundant paths:  83%|████████▎ | 213/256 [00:08<00:01, 23.37it/s][A
+Finding redundant paths:  84%|████████▍ | 216/256 [00:09<00:01, 23.18it/s][A
+Finding redundant paths:  86%|████████▌ | 219/256 [00:09<00:01, 23.21it/s][A
+Finding redundant paths:  87%|████████▋ | 222/256 [00:09<00:01, 23.20it/s][A
+Finding redundant paths:  88%|████████▊ | 225/256 [00:09<00:01, 23.14it/s][A
+Finding redundant paths:  89%|████████▉ | 228/256 [00:09<00:01, 23.07it/s][A
+Finding redundant paths:  90%|█████████ | 231/256 [00:09<00:01, 23.10it/s][A
+Finding redundant paths:  91%|█████████▏| 234/256 [00:09<00:00, 23.05it/s][A
+Finding redundant paths:  93%|█████████▎| 237/256 [00:10<00:00, 23.16it/s][A
+Finding redundant paths:  94%|█████████▍| 240/256 [00:10<00:00, 23.23it/s][A
+Finding redundant paths:  95%|█████████▍| 243/256 [00:10<00:00, 23.28it/s][A
+Finding redundant paths:  96%|█████████▌| 246/256 [00:10<00:00, 23.25it/s][A
+Finding redundant paths:  97%|█████████▋| 249/256 [00:10<00:00, 23.29it/s][A
+Finding redundant paths:  98%|█████████▊| 252/256 [00:10<00:00, 23.32it/s][A
+Finding redundant paths: 100%|█████████▉| 255/256 [00:10<00:00, 23.29it/s][A
+                                                                          [A
+Counting self-intersections:   0%|          | 0/256 [00:00<?, ?it/s][A
+                                                                    [AEvaluating SVGs: 100%|██████████| 25/25 [05:02<00:00, 12.08s/it]Evaluating SVGs: 100%|██████████| 25/25 [05:02<00:00, 12.10s/it]
+Mean over 25 images in workdir/depth_augmented:
+  P / R / F1                : 58.26 / 83.86 / 67.13
+  weighted P / R / F1       : 64.34 / 83.26 / 71.79
+  paths / sliver %          : 256.0 / 46.42
+  removable paths / %       : 3.7 / 1.44
+  self-intersections / %    : 75.1 / 29.33
